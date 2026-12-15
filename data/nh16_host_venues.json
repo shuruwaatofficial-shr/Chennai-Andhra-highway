@@ -1,0 +1,4255 @@
+{
+  "count": 425,
+  "venues": [
+    {
+      "name": "Hotel Pearl - International",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Raja Muthiah Salai, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.0827,
+      "lng": 80.2706,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.01
+    },
+    {
+      "name": "Siesta Trinetra Chennai",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Raja Muthiah Salai, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.082657,
+      "lng": 80.270546,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.01
+    },
+    {
+      "name": "Amarjyothi Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Raja Muthiah Salai, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.082659,
+      "lng": 80.270545,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.02
+    },
+    {
+      "name": "Spot On 70764 Central Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Raja Muthiah Salai, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.082782,
+      "lng": 80.270557,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.02
+    },
+    {
+      "name": "Sri Chakra Inn",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Raja Muthiah Salai, Pulianthope, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.082702,
+      "lng": 80.270898,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.02
+    },
+    {
+      "name": "FabHotel Pearl",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "VVK Koil Street, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.082947,
+      "lng": 80.270493,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.03
+    },
+    {
+      "name": "Westin Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Raja Muthiah Salai, Pulianthope, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.082463,
+      "lng": 80.270925,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.04
+    },
+    {
+      "name": "Hotel Silver Palace",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "3 Raja Muthiah Salai, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.083017,
+      "lng": 80.270541,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.04
+    },
+    {
+      "name": "Sr Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "39/15 Raja Muthiah Salai, Pulianthope, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.082434,
+      "lng": 80.270926,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.04
+    },
+    {
+      "name": "Sand Silver",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Raja Muthiah Salai, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.083185,
+      "lng": 80.270373,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.06
+    },
+    {
+      "name": "Hydal Park",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "VVK Koil Street, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.082117,
+      "lng": 80.270454,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.07
+    },
+    {
+      "name": "Winter Gate",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "VVK Koil Street, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.082005,
+      "lng": 80.270432,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.08
+    },
+    {
+      "name": "Hotel Sky Home",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Irusappan Street, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.082607,
+      "lng": 80.269843,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.09
+    },
+    {
+      "name": "Sulthan Palace",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "VVK Koil Street, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.081908,
+      "lng": 80.270413,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.09
+    },
+    {
+      "name": "Grand Elegant",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "21 VVK Koil Street, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.081906,
+      "lng": 80.270412,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.09
+    },
+    {
+      "name": "Orion Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Rama Street, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.083362,
+      "lng": 80.270104,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.1
+    },
+    {
+      "name": "Horizon Inn",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.08357,
+      "lng": 80.270422,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.1
+    },
+    {
+      "name": "Hotel Greens Gate Chennai",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "V V Koil Street, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.081838,
+      "lng": 80.270325,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.1
+    },
+    {
+      "name": "Grand Cascade",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "VVK Koil Street, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.081886,
+      "lng": 80.270219,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.1
+    },
+    {
+      "name": "White Mount Business Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Rama Street, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.083359,
+      "lng": 80.269933,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.11
+    },
+    {
+      "name": "Zain Grande Boutique Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "55 Raja Muthiah Salai, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.083697,
+      "lng": 80.270305,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.12
+    },
+    {
+      "name": "Srimudhaliyarroom Mess",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Raja Muthiah Salai, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.083697,
+      "lng": 80.270305,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.12
+    },
+    {
+      "name": "The Royal Star",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Raja Muthiah Salai, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.083732,
+      "lng": 80.270397,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.12
+    },
+    {
+      "name": "Jayam Residency Periyamet",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "11/8 Covalan Muthu Street, Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.082991,
+      "lng": 80.269597,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.12
+    },
+    {
+      "name": "Silver Gate",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Poongavanapuram, George Town, Chennai, Tamil Nadu, 600003",
+      "lat": 13.08149,
+      "lng": 80.27062,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.13
+    },
+    {
+      "name": "Padma Petroleum Agency",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "EVR Periyar Salai, Poongavanapuram, Chennai Port Trust, Chennai, Tamil Nadu, 600002",
+      "lat": 13.080575,
+      "lng": 80.266517,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.51
+    },
+    {
+      "name": "Deeka Enterprises",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Arunachala Street, Chintadripet, Tiruvallikeni, Chennai, Tamil Nadu, 600002",
+      "lat": 13.075341,
+      "lng": 80.270555,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.82
+    },
+    {
+      "name": "BPCL Petrol Pump",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Gandhi Irwin Road, Poongavanapuram, Chennai Port Trust, Chennai, Tamil Nadu, 600008",
+      "lat": 13.078292,
+      "lng": 80.264299,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.85
+    },
+    {
+      "name": "Majors Maheshwari Enterprises",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Evening Bazaar Road, George Town, Chennai, Tamil Nadu, 600001",
+      "lat": 13.083381,
+      "lng": 80.279181,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 0.92
+    },
+    {
+      "name": "Sivagami Agencies",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Whannels Road, Egmore, Pudupet, Chennai, Tamil Nadu, 600008",
+      "lat": 13.075927,
+      "lng": 80.264071,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 1.04
+    },
+    {
+      "name": "Simpson And Company",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Arunachalam Road, Chintadripet, Tiruvallikeni, Chennai, Tamil Nadu, 600002",
+      "lat": 13.072667,
+      "lng": 80.273869,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 1.17
+    },
+    {
+      "name": "Hindustan Petroleum Petrol Pump",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Pantheon Road, Egmore, Pudupet, Chennai, Tamil Nadu, 600002",
+      "lat": 13.074301,
+      "lng": 80.263001,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 1.25
+    },
+    {
+      "name": "Bhavani Agency",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Frazer Bridge Road, George Town, Chennai, Tamil Nadu, 600001",
+      "lat": 13.085262,
+      "lng": 80.283445,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 1.41
+    },
+    {
+      "name": "Vera Fuils",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Anna Salai, Chintadripet, Tiruvallikeni, Chennai, Tamil Nadu, 600002",
+      "lat": 13.069881,
+      "lng": 80.272585,
+      "chainage_km": 0.0,
+      "dist_to_route_km": 1.44
+    },
+    {
+      "name": "Aakash Agencies",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Rattan Bazaar Road, George Town, Chennai, Tamil Nadu, 600001",
+      "lat": 13.086372,
+      "lng": 80.281231,
+      "chainage_km": 0.3,
+      "dist_to_route_km": 1.19
+    },
+    {
+      "name": "HP Petrol Bunk",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Vepery High Road, Choolai, Chennai, Tamil Nadu, 600007",
+      "lat": 13.085691,
+      "lng": 80.264528,
+      "chainage_km": 0.6,
+      "dist_to_route_km": 0.6
+    },
+    {
+      "name": "Vijayalakshmi Agencies",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Jermiah Road, Periyamet, Choolai, Chennai, Tamil Nadu, 600007",
+      "lat": 13.086487,
+      "lng": 80.260793,
+      "chainage_km": 0.6,
+      "dist_to_route_km": 0.98
+    },
+    {
+      "name": "Prasad Agencies",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Ritherdon Road, Periyamet, George Town, Chennai, Tamil Nadu, 600007",
+      "lat": 13.085042,
+      "lng": 80.258722,
+      "chainage_km": 0.6,
+      "dist_to_route_km": 1.23
+    },
+    {
+      "name": "Kanmani Service Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Raja Muthiah Salai, Pulianthope, Choolai, Chennai, Tamil Nadu, 600003",
+      "lat": 13.092026,
+      "lng": 80.26965,
+      "chainage_km": 1.1,
+      "dist_to_route_km": 0.03
+    },
+    {
+      "name": "Shree Senthil Andavar Agencies",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Perambur Barracks Road, Choolai, Chennai, Tamil Nadu, 600012",
+      "lat": 13.095097,
+      "lng": 80.259074,
+      "chainage_km": 1.4,
+      "dist_to_route_km": 1.02
+    },
+    {
+      "name": "Gurushanthi Agency",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Strahans Road, Choolai, Chennai, Tamil Nadu, 600012",
+      "lat": 13.097798,
+      "lng": 80.260157,
+      "chainage_km": 1.8,
+      "dist_to_route_km": 0.89
+    },
+    {
+      "name": "Dhaba",
+      "category": "Highway Dhaba / Restaurant",
+      "raw_type": "Restaurant",
+      "address": "Thanickachalam Nagar F Block West 1st Main Road, Ponniammanmedu, Chennai, Tamil Nadu, 600110",
+      "lat": 13.132059,
+      "lng": 80.224408,
+      "chainage_km": 9.2,
+      "dist_to_route_km": 0.87
+    },
+    {
+      "name": "Anurag Tourist Home",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Madhavaram, Chennai, Tamil Nadu, 600060",
+      "lat": 13.144462,
+      "lng": 80.224271,
+      "chainage_km": 9.8,
+      "dist_to_route_km": 0.28
+    },
+    {
+      "name": "Capital O 48087 The Vijay Park",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "12 Jawaharlal Nehru Road, Ponniammanmedu, Pozhal, Chennai, Tamil Nadu, 600110",
+      "lat": 13.141732,
+      "lng": 80.21846,
+      "chainage_km": 10.1,
+      "dist_to_route_km": 0.33
+    },
+    {
+      "name": "Hotel Sri Valli Park",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Grand Northern Trunk Road, Manjampakkam, Pozhal, Chennai, Tamil Nadu, 600060",
+      "lat": 13.145336,
+      "lng": 80.219876,
+      "chainage_km": 10.2,
+      "dist_to_route_km": 0.05
+    },
+    {
+      "name": "Hotel Mubarak",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Ponniammanmedu, Pozhal, Chennai, Tamil Nadu, 600110",
+      "lat": 13.144672,
+      "lng": 80.219371,
+      "chainage_km": 10.2,
+      "dist_to_route_km": 0.05
+    },
+    {
+      "name": "Hotel Royal",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Manali Express Road, Madhavaram, Chennai, Tamil Nadu, 600060",
+      "lat": 13.159731,
+      "lng": 80.226844,
+      "chainage_km": 11.9,
+      "dist_to_route_km": 0.15
+    },
+    {
+      "name": "BP Madhavaram Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Madhavaram High Road, Vadaperumbakkam, Pozhal, Chennai, Tamil Nadu, 600060",
+      "lat": 13.162022,
+      "lng": 80.225061,
+      "chainage_km": 12.2,
+      "dist_to_route_km": 0.03
+    },
+    {
+      "name": "Shri Renuga Agencies",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Vadaperumbakkam, Pozhal, Chennai, Tamil Nadu, 600060",
+      "lat": 13.162549,
+      "lng": 80.227374,
+      "chainage_km": 12.2,
+      "dist_to_route_km": 0.27
+    },
+    {
+      "name": "Crk And Sons Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Madhavaram High Road, Redhills, Madhavaram, Chennai, Tamil Nadu, 600066",
+      "lat": 13.178138,
+      "lng": 80.211831,
+      "chainage_km": 14.7,
+      "dist_to_route_km": 0.03
+    },
+    {
+      "name": "Hotel Sudarshan",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Puzhal, Kannada Palaiyam, Chennai, Tamil Nadu, 600066",
+      "lat": 13.174084,
+      "lng": 80.203614,
+      "chainage_km": 15.2,
+      "dist_to_route_km": 0.9
+    },
+    {
+      "name": "Grand Line Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Madhavaram High Road, Redhills, Kannada Palaiyam, Chennai, Tamil Nadu, 600066",
+      "lat": 13.183174,
+      "lng": 80.204399,
+      "chainage_km": 15.6,
+      "dist_to_route_km": 0.07
+    },
+    {
+      "name": "Rani Bala Agency",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Puzhal, Madhavaram, Chennai, Tamil Nadu, 600066",
+      "lat": 13.171917,
+      "lng": 80.198212,
+      "chainage_km": 15.8,
+      "dist_to_route_km": 1.4
+    },
+    {
+      "name": "Sri Venkas Ramana Agencies",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "2/235 Madhavaram High Road, Redhills, Kannada Palaiyam, Chennai, Tamil Nadu, 600066",
+      "lat": 13.186364,
+      "lng": 80.194808,
+      "chainage_km": 17.0,
+      "dist_to_route_km": 0.03
+    },
+    {
+      "name": "Sri Venkateswara Enterprises",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Madhavaram High Road, Redhills, Kannada Palaiyam, Chennai, Tamil Nadu, 600066",
+      "lat": 13.186467,
+      "lng": 80.192676,
+      "chainage_km": 17.2,
+      "dist_to_route_km": 0.03
+    },
+    {
+      "name": "Srinivasa Agencies",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Guntur Chennai Highway, Puzhal, Madhavaram, Chennai, Tamil Nadu, 600066",
+      "lat": 13.180676,
+      "lng": 80.193281,
+      "chainage_km": 17.5,
+      "dist_to_route_km": 0.42
+    },
+    {
+      "name": "Suguna Agencies",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Redhills, Madhavaram, Chennai, Tamil Nadu, 600066",
+      "lat": 13.189366,
+      "lng": 80.191081,
+      "chainage_km": 18.2,
+      "dist_to_route_km": 0.03
+    },
+    {
+      "name": "Sri Vijayavada Sagar Diesel",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Jawaharlal Nehru Nagar 1st Main Road, Redhills, Madhavaram, Chennai, Tamil Nadu, 600066",
+      "lat": 13.19133,
+      "lng": 80.188611,
+      "chainage_km": 18.6,
+      "dist_to_route_km": 0.07
+    },
+    {
+      "name": "Fatima Delo Oil",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Redhills, Madhavaram, Chennai, Tamil Nadu, 600052",
+      "lat": 13.191677,
+      "lng": 80.189576,
+      "chainage_km": 18.6,
+      "dist_to_route_km": 0.09
+    },
+    {
+      "name": "Srinivasa Agencies",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Redhills, Madhavaram, Chennai, Tamil Nadu, 600066",
+      "lat": 13.191203,
+      "lng": 80.186401,
+      "chainage_km": 18.6,
+      "dist_to_route_km": 0.27
+    },
+    {
+      "name": "Easser Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Sothupakkam Road, Redhills, Madhavaram, Chennai, Tamil Nadu, 600066",
+      "lat": 13.201685,
+      "lng": 80.194542,
+      "chainage_km": 18.6,
+      "dist_to_route_km": 1.25
+    },
+    {
+      "name": "DTB Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Redhills, Madhavaram, Chennai, Tamil Nadu, 600066",
+      "lat": 13.193751,
+      "lng": 80.183833,
+      "chainage_km": 19.2,
+      "dist_to_route_km": 0.25
+    },
+    {
+      "name": "Ramakrishna Service Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Redhills, Madhavaram, Chennai, Tamil Nadu, 600066",
+      "lat": 13.195493,
+      "lng": 80.182351,
+      "chainage_km": 19.2,
+      "dist_to_route_km": 0.25
+    },
+    {
+      "name": "SAP Annexe",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Redhills, Madhavaram, Chennai, Tamil Nadu, 600066",
+      "lat": 13.193887,
+      "lng": 80.183271,
+      "chainage_km": 19.2,
+      "dist_to_route_km": 0.26
+    },
+    {
+      "name": "SK Khanna And Co",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Redhills, Madhavaram, Chennai, Tamil Nadu, 600066",
+      "lat": 13.194131,
+      "lng": 80.182895,
+      "chainage_km": 19.2,
+      "dist_to_route_km": 0.26
+    },
+    {
+      "name": "Sri Ganapathi Mens Hostel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "47/3 Sothupakkam Road, Redhills, Madhavaram, Chennai, Tamil Nadu, 600066",
+      "lat": 13.19693,
+      "lng": 80.187358,
+      "chainage_km": 19.2,
+      "dist_to_route_km": 0.32
+    },
+    {
+      "name": "Hotel Sri Ganesh Bhavan",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Redhills, Madhavaram, Chennai, Tamil Nadu, 600066",
+      "lat": 13.192812,
+      "lng": 80.184791,
+      "chainage_km": 19.2,
+      "dist_to_route_km": 0.34
+    },
+    {
+      "name": "SM Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Redhills, Madhavaram, Chennai, Tamil Nadu, 600066",
+      "lat": 13.192822,
+      "lng": 80.184722,
+      "chainage_km": 19.2,
+      "dist_to_route_km": 0.34
+    },
+    {
+      "name": "Gee Vee Service Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Redhills, Madhavaram, Chennai, Tamil Nadu, 600066",
+      "lat": 13.196088,
+      "lng": 80.181061,
+      "chainage_km": 19.9,
+      "dist_to_route_km": 0.36
+    },
+    {
+      "name": "M/S Shree Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Redhills Thiruvallur High Road, Oragadam, Naravarikuppam, Tiruvallur, Tamil Nadu, 600052",
+      "lat": 13.194189,
+      "lng": 80.172591,
+      "chainage_km": 19.9,
+      "dist_to_route_km": 0.87
+    },
+    {
+      "name": "Athudin Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Nallur Road, Senthil Velavan Nagar, Naravarikuppam, Tiruvallur, Tamil Nadu, 600052",
+      "lat": 13.204247,
+      "lng": 80.175511,
+      "chainage_km": 20.8,
+      "dist_to_route_km": 0.15
+    },
+    {
+      "name": "Avr Bala Subramaniyan Filling Indian Oil",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Redhills Thiruvallur High Road, Oragadam, Naravarikuppam, Tiruvallur, Tamil Nadu, 600052",
+      "lat": 13.195353,
+      "lng": 80.166039,
+      "chainage_km": 20.8,
+      "dist_to_route_km": 1.42
+    },
+    {
+      "name": "R Krishnaswamy And Sons",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Oragadam, Naravarikuppam, Tiruvallur, Tamil Nadu, 600052",
+      "lat": 13.209034,
+      "lng": 80.172054,
+      "chainage_km": 21.2,
+      "dist_to_route_km": 0.03
+    },
+    {
+      "name": "Indian Oil",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Oragadam, Ponneri, Tiruvallur, Tamil Nadu, 600067",
+      "lat": 13.223118,
+      "lng": 80.166607,
+      "chainage_km": 23.3,
+      "dist_to_route_km": 0.33
+    },
+    {
+      "name": "Krk Guest House",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Karanodai, Ponneri, Tiruvallur, Tamil Nadu, 600067",
+      "lat": 13.240975,
+      "lng": 80.160087,
+      "chainage_km": 24.8,
+      "dist_to_route_km": 0.46
+    },
+    {
+      "name": "Spot On 80552 Krk Guest House",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Karanodai, Ponneri, Tiruvallur, Tamil Nadu, 600067",
+      "lat": 13.242106,
+      "lng": 80.159775,
+      "chainage_km": 24.8,
+      "dist_to_route_km": 0.56
+    },
+    {
+      "name": "Amman Bharat Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Karanodai, Ponneri, Tiruvallur, Tamil Nadu, 600067",
+      "lat": 13.243182,
+      "lng": 80.159305,
+      "chainage_km": 24.8,
+      "dist_to_route_km": 0.65
+    },
+    {
+      "name": "IBP Petrol Pump",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "GNT Road, Oragadam, Ponneri, Tiruvallur, Tamil Nadu, 600067",
+      "lat": 13.247801,
+      "lng": 80.152648,
+      "chainage_km": 26.1,
+      "dist_to_route_km": 0.06
+    },
+    {
+      "name": "Spot On 48976 Hotel New Vekateshwara Bhavan",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Karanodai, Ponneri, Tiruvallur, Tamil Nadu, 600067",
+      "lat": 13.250358,
+      "lng": 80.155966,
+      "chainage_km": 26.4,
+      "dist_to_route_km": 0.36
+    },
+    {
+      "name": "Hotel New Vekateshwara Bhavan",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Grand Northern Trunk Road, Karanodai, Ponneri, Tiruvallur, Tamil Nadu, 600067",
+      "lat": 13.252556,
+      "lng": 80.155493,
+      "chainage_km": 26.8,
+      "dist_to_route_km": 0.16
+    },
+    {
+      "name": "OYO 25047 Krd Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Sri Krupa Nagar Main Road, Janappanchatram, Ponneri, Tiruvallur, Tamil Nadu, 600067",
+      "lat": 13.261831,
+      "lng": 80.154458,
+      "chainage_km": 27.7,
+      "dist_to_route_km": 0.13
+    },
+    {
+      "name": "KRD Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Chennai Periapalayam Main Road, Janappanchatram, Ponneri, Tiruvallur, Tamil Nadu, 600067",
+      "lat": 13.262251,
+      "lng": 80.153521,
+      "chainage_km": 28.0,
+      "dist_to_route_km": 0.2
+    },
+    {
+      "name": "Essar Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chennai Periapalayam Main Road, Janappanchatram, Ponneri, Tiruvallur, Tamil Nadu, 600067",
+      "lat": 13.262843,
+      "lng": 80.149431,
+      "chainage_km": 28.0,
+      "dist_to_route_km": 0.55
+    },
+    {
+      "name": "Indian Oil Petrol Pump",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Janappanchatram, Ponneri, Tiruvallur, Tamil Nadu, 600067",
+      "lat": 13.267055,
+      "lng": 80.153163,
+      "chainage_km": 28.5,
+      "dist_to_route_km": 0.16
+    },
+    {
+      "name": "Sri Murugan Enterprises",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Janappanchatram, Ponneri, Tiruvallur, Tamil Nadu, 600067",
+      "lat": 13.274853,
+      "lng": 80.150222,
+      "chainage_km": 29.5,
+      "dist_to_route_km": 0.2
+    },
+    {
+      "name": "Bharat Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Periyapalaiyam Road, Manjankaranai, Uthukottai, Tiruvallur, Tamil Nadu, 601102",
+      "lat": 13.266467,
+      "lng": 80.115401,
+      "chainage_km": 29.5,
+      "dist_to_route_km": 3.95
+    },
+    {
+      "name": "Sree Thirumal Thunai Agencies",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "GNT Road, Panjetty, Ponneri, Tiruvallur, Tamil Nadu, 601204",
+      "lat": 13.289192,
+      "lng": 80.148041,
+      "chainage_km": 32.1,
+      "dist_to_route_km": 1.23
+    },
+    {
+      "name": "Ponneri Gymkhana Club - Pgc",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Amoor, Ponneri, Tiruvallur, Tamil Nadu, 601204",
+      "lat": 13.310022,
+      "lng": 80.168686,
+      "chainage_km": 32.7,
+      "dist_to_route_km": 2.44
+    },
+    {
+      "name": "Bharat Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Ponneri Road, Amoor, Ponneri, Tiruvallur, Tamil Nadu, 601204",
+      "lat": 13.311251,
+      "lng": 80.174998,
+      "chainage_km": 32.7,
+      "dist_to_route_km": 3.14
+    },
+    {
+      "name": "Gvn Agencies",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Ponneri Road, Ponneri TP, Ponneri, Tiruvallur, Tamil Nadu, 601204",
+      "lat": 13.322231,
+      "lng": 80.183958,
+      "chainage_km": 33.9,
+      "dist_to_route_km": 4.22
+    },
+    {
+      "name": "Petrol Hindustan Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Periyapalayam Road, Malliankuppam, Ponneri, Tiruvallur, Tamil Nadu, 601101",
+      "lat": 13.333525,
+      "lng": 80.098092,
+      "chainage_km": 37.8,
+      "dist_to_route_km": 2.61
+    },
+    {
+      "name": "Ms/Hsd Sakthivel Murugan Agencies",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Arani, Tiruvallur, Tamil Nadu, 601101",
+      "lat": 13.330759,
+      "lng": 80.081728,
+      "chainage_km": 37.8,
+      "dist_to_route_km": 4.17
+    },
+    {
+      "name": "Pavithram Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Arani, Ponneri, Tiruvallur, Tamil Nadu, 601101",
+      "lat": 13.327781,
+      "lng": 80.075011,
+      "chainage_km": 37.8,
+      "dist_to_route_km": 4.82
+    },
+    {
+      "name": "Sri Venkateshwara Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "GNT Road, Durainallur, Ponneri, Tiruvallur, Tamil Nadu, 601206",
+      "lat": 13.323299,
+      "lng": 80.144419,
+      "chainage_km": 41.2,
+      "dist_to_route_km": 0.08
+    },
+    {
+      "name": "Krc Grande",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Mugambigai Nagar, Ponneri, Tiruvallur, Tamil Nadu, 601204",
+      "lat": 13.329613,
+      "lng": 80.187164,
+      "chainage_km": 41.6,
+      "dist_to_route_km": 4.64
+    },
+    {
+      "name": "M M K Enterprises",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "NH5, Kilmudalambedu, Gummidipoondi, Tiruvallur, Tamil Nadu, 601206",
+      "lat": 13.354786,
+      "lng": 80.141064,
+      "chainage_km": 44.8,
+      "dist_to_route_km": 0.1
+    },
+    {
+      "name": "RMK Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Tada Road, Kilmudalambedu, Gummidipoondi, Tiruvallur, Tamil Nadu, 601206",
+      "lat": 13.354731,
+      "lng": 80.141816,
+      "chainage_km": 44.8,
+      "dist_to_route_km": 0.13
+    },
+    {
+      "name": "Gokul Shekhar Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "GNT Road, Kilmudalambedu, Gummidipoondi, Tiruvallur, Tamil Nadu, 601206",
+      "lat": 13.362143,
+      "lng": 80.140125,
+      "chainage_km": 45.4,
+      "dist_to_route_km": 0.12
+    },
+    {
+      "name": "Sri Krishna Agency",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "GNT Road, Kilmudalambedu, Gummidipoondi, Tiruvallur, Tamil Nadu, 601206",
+      "lat": 13.370028,
+      "lng": 80.138807,
+      "chainage_km": 46.9,
+      "dist_to_route_km": 0.44
+    },
+    {
+      "name": "Sathya Agency",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "GNT Road, Nangapallam, Gummidipoondi, Tiruvallur, Tamil Nadu, 601201",
+      "lat": 13.395336,
+      "lng": 80.133229,
+      "chainage_km": 49.2,
+      "dist_to_route_km": 0.15
+    },
+    {
+      "name": "Rahul Fuel Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "GNT Road, Verkadu, Gummidipoondi, Tiruvallur, Tamil Nadu, 601201",
+      "lat": 13.389255,
+      "lng": 80.135207,
+      "chainage_km": 49.2,
+      "dist_to_route_km": 0.57
+    },
+    {
+      "name": "Le Raj Courtyard",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "GNT Road, Verkadu, Gummidipoondi, Tiruvallur, Tamil Nadu, 601201",
+      "lat": 13.388801,
+      "lng": 80.134501,
+      "chainage_km": 49.2,
+      "dist_to_route_km": 0.59
+    },
+    {
+      "name": "Sri Sathya Agencies Gummidipoondi",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "GNT Bypass Road, Pudugummidipundi, Gummidipoondi, Tiruvallur, Tamil Nadu, 601201",
+      "lat": 13.404355,
+      "lng": 80.125228,
+      "chainage_km": 50.6,
+      "dist_to_route_km": 0.03
+    },
+    {
+      "name": "Bharat Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "GNT Road, Paleswarankandigai, Gummidipoondi, Tiruvallur, Tamil Nadu, 601201",
+      "lat": 13.406681,
+      "lng": 80.127458,
+      "chainage_km": 50.6,
+      "dist_to_route_km": 0.32
+    },
+    {
+      "name": "KK Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Karumbukuppam, Gummidipoondi, Tiruvallur, Tamil Nadu, 601201",
+      "lat": 13.410973,
+      "lng": 80.116982,
+      "chainage_km": 51.8,
+      "dist_to_route_km": 0.03
+    },
+    {
+      "name": "Siva Ragini Enterprises",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Peddikuppam, Gummidipoondi, Tiruvallur, Tamil Nadu, 601201",
+      "lat": 13.427217,
+      "lng": 80.123862,
+      "chainage_km": 53.5,
+      "dist_to_route_km": 1.06
+    },
+    {
+      "name": "Raj Park Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "727 GNT Road, Peddikuppam, Gummidipoondi, Tiruvallur, Tamil Nadu, 601201",
+      "lat": 13.4246,
+      "lng": 80.12588,
+      "chainage_km": 53.5,
+      "dist_to_route_km": 1.28
+    },
+    {
+      "name": "K K Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "GNT Bypass Road, Pappankuppam, Gummidipoondi, Tiruvallur, Tamil Nadu, 601201",
+      "lat": 13.4283,
+      "lng": 80.1137,
+      "chainage_km": 54.0,
+      "dist_to_route_km": 0.16
+    },
+    {
+      "name": "Le Raj Courtyard",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "GNT Road, Peddikuppam, Gummidipoondi, Tiruvallur, Tamil Nadu, 601201",
+      "lat": 13.43659,
+      "lng": 80.11836,
+      "chainage_km": 54.9,
+      "dist_to_route_km": 0.12
+    },
+    {
+      "name": "Capital O 77431 Aar Bee Gee Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Thurapallam, Gummidipoondi, Tiruvallur, Tamil Nadu, 601201",
+      "lat": 13.464476,
+      "lng": 80.1206,
+      "chainage_km": 57.8,
+      "dist_to_route_km": 0.8
+    },
+    {
+      "name": "Raj Fuel Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "GNT Road, Thurapallam, Gummidipoondi, Tiruvallur, Tamil Nadu, 601201",
+      "lat": 13.465742,
+      "lng": 80.111531,
+      "chainage_km": 58.5,
+      "dist_to_route_km": 0.35
+    },
+    {
+      "name": "Nishita Enterprises, Iocl",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Ramapuram, Tada, Tirupati, Andhra Pradesh, 524124",
+      "lat": 13.509501,
+      "lng": 80.094669,
+      "chainage_km": 63.9,
+      "dist_to_route_km": 0.36
+    },
+    {
+      "name": "Petrol Pump",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Ramapuram, Tada, Tirupati, Andhra Pradesh, 524124",
+      "lat": 13.521045,
+      "lng": 80.080699,
+      "chainage_km": 65.5,
+      "dist_to_route_km": 0.05
+    },
+    {
+      "name": "Skls Ramapuram",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Ramapuram, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.520978,
+      "lng": 80.080631,
+      "chainage_km": 65.5,
+      "dist_to_route_km": 0.06
+    },
+    {
+      "name": "Indian Oil Petrol Pump",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Ramapuram, Tada, Tirupati, Andhra Pradesh, 524124",
+      "lat": 13.522677,
+      "lng": 80.080012,
+      "chainage_km": 65.5,
+      "dist_to_route_km": 0.15
+    },
+    {
+      "name": "Sri Muthuram Agencies",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "NH16, Arambakkam, Gummidipoondi, Tiruvallur, Tamil Nadu, 601201",
+      "lat": 13.533169,
+      "lng": 80.071882,
+      "chainage_km": 67.1,
+      "dist_to_route_km": 0.13
+    },
+    {
+      "name": "Hotel Rishi Gardens",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Karur, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.550238,
+      "lng": 80.062263,
+      "chainage_km": 69.2,
+      "dist_to_route_km": 0.2
+    },
+    {
+      "name": "Collection Oyo Rishi Gardens",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Karur, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.55049,
+      "lng": 80.062089,
+      "chainage_km": 69.2,
+      "dist_to_route_km": 0.24
+    },
+    {
+      "name": "Indian Oil Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Karur, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.551407,
+      "lng": 80.061199,
+      "chainage_km": 69.2,
+      "dist_to_route_km": 0.38
+    },
+    {
+      "name": "Petrol Pump",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Karur, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.555348,
+      "lng": 80.058136,
+      "chainage_km": 70.0,
+      "dist_to_route_km": 0.13
+    },
+    {
+      "name": "Indian Oil Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Karur, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.556001,
+      "lng": 80.057736,
+      "chainage_km": 70.0,
+      "dist_to_route_km": 0.21
+    },
+    {
+      "name": "BP Bunk",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Karur, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.553226,
+      "lng": 80.060701,
+      "chainage_km": 70.0,
+      "dist_to_route_km": 0.23
+    },
+    {
+      "name": "Reliance Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Karur, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.556798,
+      "lng": 80.057902,
+      "chainage_km": 70.0,
+      "dist_to_route_km": 0.27
+    },
+    {
+      "name": "BP Bunk",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Pudi, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.558891,
+      "lng": 80.056071,
+      "chainage_km": 70.8,
+      "dist_to_route_km": 0.2
+    },
+    {
+      "name": "Hpa1 Quality Fuel",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Karur, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.557392,
+      "lng": 80.056254,
+      "chainage_km": 70.8,
+      "dist_to_route_km": 0.35
+    },
+    {
+      "name": "Adhoc P S Reddys Petro Plaza",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Karur, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.557812,
+      "lng": 80.057006,
+      "chainage_km": 70.8,
+      "dist_to_route_km": 0.35
+    },
+    {
+      "name": "Apartel Tada",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Pudi, Tada, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.5651,
+      "lng": 80.0596,
+      "chainage_km": 70.8,
+      "dist_to_route_km": 0.75
+    },
+    {
+      "name": "Apartel By Aarin Hotels",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Pudi, Tada, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.565148,
+      "lng": 80.059654,
+      "chainage_km": 70.8,
+      "dist_to_route_km": 0.76
+    },
+    {
+      "name": "OYO 62926 Royal Greens",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Pudi, Tada, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.565166,
+      "lng": 80.056015,
+      "chainage_km": 71.5,
+      "dist_to_route_km": 0.45
+    },
+    {
+      "name": "Hotel Anjali",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Chennai Road, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.574981,
+      "lng": 80.044941,
+      "chainage_km": 72.8,
+      "dist_to_route_km": 0.02
+    },
+    {
+      "name": "Ratnam Sons & Co",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.575675,
+      "lng": 80.044274,
+      "chainage_km": 72.8,
+      "dist_to_route_km": 0.09
+    },
+    {
+      "name": "AP Tourism Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Tada, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.573791,
+      "lng": 80.045991,
+      "chainage_km": 72.8,
+      "dist_to_route_km": 0.19
+    },
+    {
+      "name": "Sri City",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Thondur, Varadaiahpalem, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.572591,
+      "lng": 80.047012,
+      "chainage_km": 72.8,
+      "dist_to_route_km": 0.36
+    },
+    {
+      "name": "Hotel Golden",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Pudi, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.572811,
+      "lng": 80.047951,
+      "chainage_km": 72.8,
+      "dist_to_route_km": 0.42
+    },
+    {
+      "name": "BP Bunk",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Pudi, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.571519,
+      "lng": 80.047796,
+      "chainage_km": 72.8,
+      "dist_to_route_km": 0.51
+    },
+    {
+      "name": "BP Tada",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.580021,
+      "lng": 80.040393,
+      "chainage_km": 73.5,
+      "dist_to_route_km": 0.08
+    },
+    {
+      "name": "Blossoms Inn Pvt Ltd",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.581797,
+      "lng": 80.039263,
+      "chainage_km": 73.5,
+      "dist_to_route_km": 0.29
+    },
+    {
+      "name": "OYO 22121 The Pando Inn",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.580697,
+      "lng": 80.038284,
+      "chainage_km": 73.5,
+      "dist_to_route_km": 0.32
+    },
+    {
+      "name": "The Pando Inn",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "1 Guntur Chennai Highway, Tada Khandrika, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.582501,
+      "lng": 80.039601,
+      "chainage_km": 73.5,
+      "dist_to_route_km": 0.33
+    },
+    {
+      "name": "Hotel Srm Grandeurs",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Tada Khandrika, Tada, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.583448,
+      "lng": 80.039879,
+      "chainage_km": 73.5,
+      "dist_to_route_km": 0.41
+    },
+    {
+      "name": "Sunrise Avenue",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Tada Khandrika, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.582828,
+      "lng": 80.0386,
+      "chainage_km": 73.5,
+      "dist_to_route_km": 0.42
+    },
+    {
+      "name": "Suji Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Tada Khandrika, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.583284,
+      "lng": 80.038384,
+      "chainage_km": 73.5,
+      "dist_to_route_km": 0.47
+    },
+    {
+      "name": "Comfort Stay",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Tada Khandrika, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.583001,
+      "lng": 80.038001,
+      "chainage_km": 73.5,
+      "dist_to_route_km": 0.48
+    },
+    {
+      "name": "Lotus Avenue",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Tada Khandrika, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.583048,
+      "lng": 80.038028,
+      "chainage_km": 73.5,
+      "dist_to_route_km": 0.48
+    },
+    {
+      "name": "Pleasant Stay",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Tada Khandrika, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.582693,
+      "lng": 80.036374,
+      "chainage_km": 74.5,
+      "dist_to_route_km": 0.6
+    },
+    {
+      "name": "Bigstay",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Tada Khandrika, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.581101,
+      "lng": 80.033801,
+      "chainage_km": 74.5,
+      "dist_to_route_km": 0.77
+    },
+    {
+      "name": "Hotel Swathi Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Tada Khandrika, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.59073,
+      "lng": 80.03233,
+      "chainage_km": 75.0,
+      "dist_to_route_km": 0.03
+    },
+    {
+      "name": "Annapurna Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Tada Khandrika, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.590872,
+      "lng": 80.032381,
+      "chainage_km": 75.0,
+      "dist_to_route_km": 0.04
+    },
+    {
+      "name": "Lakeview Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Tada Khandrika, Tada, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.591097,
+      "lng": 80.032249,
+      "chainage_km": 75.0,
+      "dist_to_route_km": 0.07
+    },
+    {
+      "name": "Pph Living Bhimas",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Tada Khandrika, Tada, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.5911,
+      "lng": 80.032249,
+      "chainage_km": 75.0,
+      "dist_to_route_km": 0.07
+    },
+    {
+      "name": "Bhimas Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Tada Khandrika, Tada, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.591004,
+      "lng": 80.032878,
+      "chainage_km": 75.0,
+      "dist_to_route_km": 0.08
+    },
+    {
+      "name": "Kb Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Tada Khandrika, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.589857,
+      "lng": 80.032806,
+      "chainage_km": 75.0,
+      "dist_to_route_km": 0.09
+    },
+    {
+      "name": "Hotel Jagan AC",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Sri Kalahasti Road, Tada Khandrika, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.588725,
+      "lng": 80.030399,
+      "chainage_km": 75.0,
+      "dist_to_route_km": 0.29
+    },
+    {
+      "name": "K Mohan & Co",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Tada Khandrika, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.594294,
+      "lng": 80.030398,
+      "chainage_km": 75.7,
+      "dist_to_route_km": 0.27
+    },
+    {
+      "name": "Bharat Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Tada Khandrika, Tada, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.594053,
+      "lng": 80.030342,
+      "chainage_km": 75.7,
+      "dist_to_route_km": 0.28
+    },
+    {
+      "name": "Hindustan Gas",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Andagundala, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.607037,
+      "lng": 80.023965,
+      "chainage_km": 76.8,
+      "dist_to_route_km": 0.18
+    },
+    {
+      "name": "HP Bunk",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chennai Road, Andagundala, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.603441,
+      "lng": 80.025071,
+      "chainage_km": 76.8,
+      "dist_to_route_km": 0.24
+    },
+    {
+      "name": "Indian Oil Auto Services",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Andagundala, Tada, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.601302,
+      "lng": 80.026249,
+      "chainage_km": 76.8,
+      "dist_to_route_km": 0.51
+    },
+    {
+      "name": "Reliance Petroleum Limited",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Graddagunta, Tada, Tirupati, Andhra Pradesh, 524401",
+      "lat": 13.631403,
+      "lng": 80.020798,
+      "chainage_km": 79.7,
+      "dist_to_route_km": 0.12
+    },
+    {
+      "name": "Eswar Oil Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Gollalamuluvu, Tada, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.659255,
+      "lng": 80.014304,
+      "chainage_km": 82.6,
+      "dist_to_route_km": 0.41
+    },
+    {
+      "name": "Bharat Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Pulivendra, Tada, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.660803,
+      "lng": 80.013002,
+      "chainage_km": 83.5,
+      "dist_to_route_km": 0.3
+    },
+    {
+      "name": "Taj Enterprises",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Guntur Chennai Highway, Pulivendra, Tada, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.660647,
+      "lng": 80.012956,
+      "chainage_km": 83.5,
+      "dist_to_route_km": 0.32
+    },
+    {
+      "name": "Hotel Fortune Mr Grands",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Sulluru Japthikattubadi, Sullurpeta, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.699653,
+      "lng": 80.010801,
+      "chainage_km": 87.2,
+      "dist_to_route_km": 0.37
+    },
+    {
+      "name": "Taj Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Bus Stand Road, Yerrabalem, Sullurpeta, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.695036,
+      "lng": 80.013745,
+      "chainage_km": 87.2,
+      "dist_to_route_km": 0.48
+    },
+    {
+      "name": "Chandana Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Mahadevaiah Nagar Road, Yerrabalem, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.699067,
+      "lng": 80.014764,
+      "chainage_km": 87.2,
+      "dist_to_route_km": 0.62
+    },
+    {
+      "name": "Padmavathi Hotel And Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Mahadevaiah Nagar Road, Yerrabalem, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.698576,
+      "lng": 80.015231,
+      "chainage_km": 87.2,
+      "dist_to_route_km": 0.65
+    },
+    {
+      "name": "Kinnera Grand Days Inn",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Sai Nagar Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.69847,
+      "lng": 80.020481,
+      "chainage_km": 87.2,
+      "dist_to_route_km": 1.19
+    },
+    {
+      "name": "Sivaragini Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524001",
+      "lat": 13.705611,
+      "lng": 80.012055,
+      "chainage_km": 88.1,
+      "dist_to_route_km": 0.16
+    },
+    {
+      "name": "Sarvana Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Nayudupet Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.703517,
+      "lng": 80.012747,
+      "chainage_km": 88.1,
+      "dist_to_route_km": 0.19
+    },
+    {
+      "name": "SR Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Nayudupet Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.701781,
+      "lng": 80.014115,
+      "chainage_km": 88.1,
+      "dist_to_route_km": 0.43
+    },
+    {
+      "name": "ABC Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Nayudupet Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.699833,
+      "lng": 80.014828,
+      "chainage_km": 88.1,
+      "dist_to_route_km": 0.64
+    },
+    {
+      "name": "Surya Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Mahadevaiah Nagar Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.701729,
+      "lng": 80.016623,
+      "chainage_km": 88.1,
+      "dist_to_route_km": 0.65
+    },
+    {
+      "name": "Rk Ac Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Mahadevaiah Nagar Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.699802,
+      "lng": 80.015474,
+      "chainage_km": 88.1,
+      "dist_to_route_km": 0.69
+    },
+    {
+      "name": "Mm Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Mahadevaiah Nagar Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.700946,
+      "lng": 80.016823,
+      "chainage_km": 88.1,
+      "dist_to_route_km": 0.72
+    },
+    {
+      "name": "Krishna Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Mahadevaiah Nagar Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.700907,
+      "lng": 80.017199,
+      "chainage_km": 88.1,
+      "dist_to_route_km": 0.75
+    },
+    {
+      "name": "Balaji Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Mahadevaiah Nagar Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.700688,
+      "lng": 80.017561,
+      "chainage_km": 88.1,
+      "dist_to_route_km": 0.8
+    },
+    {
+      "name": "Jb Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Mahadevaiah Nagar Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.700565,
+      "lng": 80.017575,
+      "chainage_km": 88.1,
+      "dist_to_route_km": 0.81
+    },
+    {
+      "name": "RR Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Mannemuthur Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.703992,
+      "lng": 80.021165,
+      "chainage_km": 88.1,
+      "dist_to_route_km": 1.07
+    },
+    {
+      "name": "Sri Lakshmi Palace A/c",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Swathantrapuram Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.700924,
+      "lng": 80.021135,
+      "chainage_km": 88.1,
+      "dist_to_route_km": 1.14
+    },
+    {
+      "name": "Indian Oil Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "KRP Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.699841,
+      "lng": 80.022895,
+      "chainage_km": 88.1,
+      "dist_to_route_km": 1.36
+    },
+    {
+      "name": "Dos Colony Club",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Mannemuthur Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.7031,
+      "lng": 80.0244,
+      "chainage_km": 88.1,
+      "dist_to_route_km": 1.43
+    },
+    {
+      "name": "Murali Krishna Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.709023,
+      "lng": 80.010589,
+      "chainage_km": 88.7,
+      "dist_to_route_km": 0.01
+    },
+    {
+      "name": "Srs Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.708974,
+      "lng": 80.010904,
+      "chainage_km": 88.7,
+      "dist_to_route_km": 0.03
+    },
+    {
+      "name": "Ranamma Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.709911,
+      "lng": 80.010585,
+      "chainage_km": 88.7,
+      "dist_to_route_km": 0.09
+    },
+    {
+      "name": "Rain Park Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.711779,
+      "lng": 80.009796,
+      "chainage_km": 88.7,
+      "dist_to_route_km": 0.32
+    },
+    {
+      "name": "Sriram Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Motel",
+      "address": "Great Northern Trunk Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.7124,
+      "lng": 80.00907,
+      "chainage_km": 88.7,
+      "dist_to_route_km": 0.41
+    },
+    {
+      "name": "Sree Sesha Sai Rooms",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.7124,
+      "lng": 80.00907,
+      "chainage_km": 88.7,
+      "dist_to_route_km": 0.41
+    },
+    {
+      "name": "Shree Indra Luxuries",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.715193,
+      "lng": 80.005966,
+      "chainage_km": 89.5,
+      "dist_to_route_km": 0.03
+    },
+    {
+      "name": "Girija Greens",
+      "category": "Hotel / Resort",
+      "raw_type": "Motel",
+      "address": "Great Northern Trunk Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.714561,
+      "lng": 80.006271,
+      "chainage_km": 89.5,
+      "dist_to_route_km": 0.05
+    },
+    {
+      "name": "Tanama Petro Junction",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.714658,
+      "lng": 80.006834,
+      "chainage_km": 89.5,
+      "dist_to_route_km": 0.1
+    },
+    {
+      "name": "Indian Oil Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.714575,
+      "lng": 80.006831,
+      "chainage_km": 89.5,
+      "dist_to_route_km": 0.1
+    },
+    {
+      "name": "Lathika Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Nadenlavari Khandrika, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.719545,
+      "lng": 80.001324,
+      "chainage_km": 90.2,
+      "dist_to_route_km": 0.02
+    },
+    {
+      "name": "Bharat Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kotapoluru, Sullurpeta, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.718584,
+      "lng": 80.002602,
+      "chainage_km": 90.2,
+      "dist_to_route_km": 0.19
+    },
+    {
+      "name": "Swarna Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Nadenlavari Khandrika, Sullurpeta, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.728162,
+      "lng": 79.997381,
+      "chainage_km": 90.9,
+      "dist_to_route_km": 0.43
+    },
+    {
+      "name": "Karuna Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Nadenlavari Khandrika, Sullurpeta, Tirupati, Andhra Pradesh, 524121",
+      "lat": 13.728216,
+      "lng": 79.997546,
+      "chainage_km": 90.9,
+      "dist_to_route_km": 0.43
+    },
+    {
+      "name": "Sree Parameswari Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "NH5, Akkarapaka, Doravarisatram, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.775734,
+      "lng": 79.961758,
+      "chainage_km": 97.8,
+      "dist_to_route_km": 0.21
+    },
+    {
+      "name": "Raja Fual Center, Iocl",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Akkarapaka, Doravarisatram, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.780568,
+      "lng": 79.955272,
+      "chainage_km": 98.9,
+      "dist_to_route_km": 0.06
+    },
+    {
+      "name": "Sri Padmavathi S S",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Akkarapaka, Doravarisatram, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.780453,
+      "lng": 79.955207,
+      "chainage_km": 98.9,
+      "dist_to_route_km": 0.08
+    },
+    {
+      "name": "Sri Vaibhava Lakshmi Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Akkarapaka, Doravarisatram, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.779558,
+      "lng": 79.958365,
+      "chainage_km": 98.9,
+      "dist_to_route_km": 0.31
+    },
+    {
+      "name": "Bharat Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Akkarapaka, Doravarisatram, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.779542,
+      "lng": 79.958359,
+      "chainage_km": 98.9,
+      "dist_to_route_km": 0.31
+    },
+    {
+      "name": "Hindustan Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Akkarapaka, Doravarisatram, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.801541,
+      "lng": 79.951559,
+      "chainage_km": 101.3,
+      "dist_to_route_km": 0.11
+    },
+    {
+      "name": "Indian Oil Auto Services",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Yekollu, Doravarisatram, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.819425,
+      "lng": 79.944758,
+      "chainage_km": 103.2,
+      "dist_to_route_km": 0.4
+    },
+    {
+      "name": "Reliance Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Nelaballi, Doravarisatram, Tirupati, Andhra Pradesh, 524123",
+      "lat": 13.843375,
+      "lng": 79.933065,
+      "chainage_km": 106.8,
+      "dist_to_route_km": 0.13
+    },
+    {
+      "name": "Hindustan Petroleum Bunk",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Mallam Road, Vinnamala, Naidupeta, Tirupati, Andhra Pradesh, 524126",
+      "lat": 13.900561,
+      "lng": 79.911151,
+      "chainage_km": 113.5,
+      "dist_to_route_km": 0.09
+    },
+    {
+      "name": "Reliance Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Vinnamala, Naidupeta, Tirupati, Andhra Pradesh, 524126",
+      "lat": 13.900877,
+      "lng": 79.91008,
+      "chainage_km": 113.5,
+      "dist_to_route_km": 0.17
+    },
+    {
+      "name": "Trimula Oil Dealer, Iocl",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Nellore Road, Vinnamala, Naidupeta, Tirupati, Andhra Pradesh, 524126",
+      "lat": 13.901818,
+      "lng": 79.909475,
+      "chainage_km": 113.5,
+      "dist_to_route_km": 0.29
+    },
+    {
+      "name": "Bharat Petroleum Bunk",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Vinnamala, Naidupeta, Tirupati, Andhra Pradesh, 524126",
+      "lat": 13.903811,
+      "lng": 79.908521,
+      "chainage_km": 114.1,
+      "dist_to_route_km": 0.11
+    },
+    {
+      "name": "Vsr Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Vinnamala, Naidupeta, Tirupati, Andhra Pradesh, 524126",
+      "lat": 13.903698,
+      "lng": 79.908802,
+      "chainage_km": 114.1,
+      "dist_to_route_km": 0.14
+    },
+    {
+      "name": "Chandra Priya Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Andra Bank Road, Vinnamala, Naidupeta, Tirupati, Andhra Pradesh, 524126",
+      "lat": 13.907135,
+      "lng": 79.900223,
+      "chainage_km": 114.7,
+      "dist_to_route_km": 0.5
+    },
+    {
+      "name": "Sandeep Chandrapriya Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Andra Bank Road, Vinnamala, Naidupeta, Tirupati, Andhra Pradesh, 524126",
+      "lat": 13.906973,
+      "lng": 79.900164,
+      "chainage_km": 114.7,
+      "dist_to_route_km": 0.51
+    },
+    {
+      "name": "Spot On 47128 Amaravathi Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "KHT Bypass Road, Vinnamala, Naidupeta, Tirupati, Andhra Pradesh, 524126",
+      "lat": 13.905281,
+      "lng": 79.90143,
+      "chainage_km": 114.7,
+      "dist_to_route_km": 0.52
+    },
+    {
+      "name": "Bharat Petroleum Bunk",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Andra Bank Road, Vinnamala, Naidupeta, Tirupati, Andhra Pradesh, 524126",
+      "lat": 13.909073,
+      "lng": 79.89946,
+      "chainage_km": 114.7,
+      "dist_to_route_km": 0.53
+    },
+    {
+      "name": "Hotel Manju Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Vinnamala, Naidupeta, Tirupati, Andhra Pradesh, 524126",
+      "lat": 13.905041,
+      "lng": 79.901091,
+      "chainage_km": 114.7,
+      "dist_to_route_km": 0.57
+    },
+    {
+      "name": "Hotel Sharvani",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "KHT Bypass Road, Vinnamala, Naidupeta, Tirupati, Andhra Pradesh, 524126",
+      "lat": 13.904876,
+      "lng": 79.900792,
+      "chainage_km": 114.7,
+      "dist_to_route_km": 0.6
+    },
+    {
+      "name": "Ss Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "KHT Bypass Road, Vinnamala, Naidupeta, Tirupati, Andhra Pradesh, 524126",
+      "lat": 13.90491,
+      "lng": 79.900835,
+      "chainage_km": 114.7,
+      "dist_to_route_km": 0.6
+    },
+    {
+      "name": "Srivaari Filing Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "KHT Bypass Road, Vinnamala, Naidupeta, Tirupati, Andhra Pradesh, 524126",
+      "lat": 13.904131,
+      "lng": 79.898923,
+      "chainage_km": 114.7,
+      "dist_to_route_km": 0.8
+    },
+    {
+      "name": "Sivaragini Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "KHT Bypass Road, Vinnamala, Naidupeta, Tirupati, Andhra Pradesh, 524126",
+      "lat": 13.903801,
+      "lng": 79.898939,
+      "chainage_km": 114.7,
+      "dist_to_route_km": 0.83
+    },
+    {
+      "name": "Anjana Bhavanam",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Garidi Street, Vinnamala, Naidupeta, Tirupati, Andhra Pradesh, 524126",
+      "lat": 13.907322,
+      "lng": 79.895476,
+      "chainage_km": 114.7,
+      "dist_to_route_km": 0.98
+    },
+    {
+      "name": "Krishna Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Garidi Street, Vinnamala, Naidupeta, Tirupati, Andhra Pradesh, 524126",
+      "lat": 13.907312,
+      "lng": 79.895453,
+      "chainage_km": 114.7,
+      "dist_to_route_km": 0.98
+    },
+    {
+      "name": "Ambadi Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Nayudupeta Renigunta Road, Vinnamala, Naidupeta, Tirupati, Andhra Pradesh, 524126",
+      "lat": 13.900801,
+      "lng": 79.895407,
+      "chainage_km": 114.7,
+      "dist_to_route_km": 1.33
+    },
+    {
+      "name": "Rishitha Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Guntur Chennai Highway, Pandluru, Naidupeta, Tirupati, Andhra Pradesh, 524402",
+      "lat": 13.978754,
+      "lng": 79.898516,
+      "chainage_km": 123.0,
+      "dist_to_route_km": 0.27
+    },
+    {
+      "name": "Sita Ss, Iocl",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Pandluru, Naidupeta, Tirupati, Andhra Pradesh, 524402",
+      "lat": 13.978834,
+      "lng": 79.898801,
+      "chainage_km": 123.0,
+      "dist_to_route_km": 0.28
+    },
+    {
+      "name": "Reliance Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Vakativari Khandrika, Ozili, Tirupati, Andhra Pradesh, 524402",
+      "lat": 14.020972,
+      "lng": 79.894744,
+      "chainage_km": 127.5,
+      "dist_to_route_km": 0.15
+    },
+    {
+      "name": "Bharat Petroleum Bunk",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Rajupalem, Ozili, Tirupati, Andhra Pradesh, 524402",
+      "lat": 14.033683,
+      "lng": 79.895311,
+      "chainage_km": 129.0,
+      "dist_to_route_km": 0.02
+    },
+    {
+      "name": "Sreenivas Fuels",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Guntur Chennai Highway, Rajupalem, Ozili, Tirupati, Andhra Pradesh, 524402",
+      "lat": 14.033785,
+      "lng": 79.895002,
+      "chainage_km": 129.0,
+      "dist_to_route_km": 0.05
+    },
+    {
+      "name": "Sri Sai Divya, Iocl",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Rajupalem, Ozili, Tirupati, Andhra Pradesh, 524402",
+      "lat": 14.036755,
+      "lng": 79.895519,
+      "chainage_km": 129.0,
+      "dist_to_route_km": 0.36
+    },
+    {
+      "name": "A5 Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Kadivedu, Chillakur, Tirupati, Andhra Pradesh, 524410",
+      "lat": 14.051614,
+      "lng": 79.897054,
+      "chainage_km": 130.9,
+      "dist_to_route_km": 0.06
+    },
+    {
+      "name": "Tirumala Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Budanam, Chillakur, Tirupati, Andhra Pradesh, 524410",
+      "lat": 14.082524,
+      "lng": 79.889939,
+      "chainage_km": 133.8,
+      "dist_to_route_km": 0.76
+    },
+    {
+      "name": "A5 Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Budanam, Chillakur, Tirupati, Andhra Pradesh, 524410",
+      "lat": 14.085952,
+      "lng": 79.889565,
+      "chainage_km": 135.3,
+      "dist_to_route_km": 0.39
+    },
+    {
+      "name": "Reliance Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Nelaballi, Chillakur, Tirupati, Andhra Pradesh, 524412",
+      "lat": 14.093632,
+      "lng": 79.887733,
+      "chainage_km": 135.9,
+      "dist_to_route_km": 0.06
+    },
+    {
+      "name": "Amaravathi Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Great Northern Trunk Road, Nelaballi, Chillakur, Tirupati, Andhra Pradesh, 524410",
+      "lat": 14.105688,
+      "lng": 79.88212,
+      "chainage_km": 137.0,
+      "dist_to_route_km": 0.3
+    },
+    {
+      "name": "Petrol Pump",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Mutyalapadu, Chillakur, Tirupati, Andhra Pradesh, 524412",
+      "lat": 14.114524,
+      "lng": 79.876805,
+      "chainage_km": 138.4,
+      "dist_to_route_km": 0.05
+    },
+    {
+      "name": "Sri Satya Sai Oil Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Mutyalapadu, Chillakur, Tirupati, Andhra Pradesh, 524412",
+      "lat": 14.114704,
+      "lng": 79.877094,
+      "chainage_km": 138.4,
+      "dist_to_route_km": 0.08
+    },
+    {
+      "name": "Bharat Petroleum Bunk",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Chillakur, Gudur, Tirupati, Andhra Pradesh, 524412",
+      "lat": 14.121291,
+      "lng": 79.871761,
+      "chainage_km": 139.2,
+      "dist_to_route_km": 0.15
+    },
+    {
+      "name": "Reliance Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chillakur, Gudur, Tirupati, Andhra Pradesh, 524412",
+      "lat": 14.131944,
+      "lng": 79.865522,
+      "chainage_km": 140.7,
+      "dist_to_route_km": 0.06
+    },
+    {
+      "name": "Sri Venkateswara Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Naidupeta Road, Chillakur, Gudur, Tirupati, Andhra Pradesh, 524101",
+      "lat": 14.137821,
+      "lng": 79.863371,
+      "chainage_km": 141.5,
+      "dist_to_route_km": 0.07
+    },
+    {
+      "name": "Sri Lakshmi Venkateswara Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Nellore Road, Chillakur, Gudur, Tirupati, Andhra Pradesh, 524101",
+      "lat": 14.137366,
+      "lng": 79.863669,
+      "chainage_km": 141.5,
+      "dist_to_route_km": 0.11
+    },
+    {
+      "name": "Kak Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Guntur Chennai Highway, Chillakur, Gudur, Tirupati, Andhra Pradesh, 524101",
+      "lat": 14.136982,
+      "lng": 79.8638,
+      "chainage_km": 141.5,
+      "dist_to_route_km": 0.15
+    },
+    {
+      "name": "Sri Satya Sai Oil Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chillakur, Gudur, Tirupati, Andhra Pradesh, 524412",
+      "lat": 14.136978,
+      "lng": 79.864301,
+      "chainage_km": 141.5,
+      "dist_to_route_km": 0.16
+    },
+    {
+      "name": "KS Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Nellore Road, Chillakur, Gudur, Tirupati, Andhra Pradesh, 524101",
+      "lat": 14.136771,
+      "lng": 79.863831,
+      "chainage_km": 141.5,
+      "dist_to_route_km": 0.17
+    },
+    {
+      "name": "Sri Venkateswara Filling Adhoc",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Bypass Road, Chillakur, Gudur, Tirupati, Andhra Pradesh, 524001",
+      "lat": 14.136951,
+      "lng": 79.864273,
+      "chainage_km": 141.5,
+      "dist_to_route_km": 0.17
+    },
+    {
+      "name": "Srihari Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Chillakur, Gudur, Tirupati, Andhra Pradesh, 524412",
+      "lat": 14.136857,
+      "lng": 79.864477,
+      "chainage_km": 141.5,
+      "dist_to_route_km": 0.18
+    },
+    {
+      "name": "Indian Oil Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Naidupeta Road, Chillakur, Gudur, Tirupati, Andhra Pradesh, 524101",
+      "lat": 14.140711,
+      "lng": 79.860131,
+      "chainage_km": 141.5,
+      "dist_to_route_km": 0.47
+    },
+    {
+      "name": "Padmini Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "East Street, Gudur, Tirupati, Andhra Pradesh, 524101",
+      "lat": 14.147962,
+      "lng": 79.855019,
+      "chainage_km": 142.5,
+      "dist_to_route_km": 0.9
+    },
+    {
+      "name": "Mayuri Palace",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Gudur Erpedu Road, Nehru Nagar, Gudur, Tirupati, Andhra Pradesh, 524101",
+      "lat": 14.145877,
+      "lng": 79.853148,
+      "chainage_km": 142.5,
+      "dist_to_route_km": 1.11
+    },
+    {
+      "name": "Sri Ganga Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Naidupeta Road, Nehru Nagar, Gudur, Tirupati, Andhra Pradesh, 524101",
+      "lat": 14.146013,
+      "lng": 79.852536,
+      "chainage_km": 142.5,
+      "dist_to_route_km": 1.17
+    },
+    {
+      "name": "Vishnu Priya Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Naidupeta Road, Swarna Bharathi Nagar, Gudur, Tirupati, Andhra Pradesh, 524101",
+      "lat": 14.146363,
+      "lng": 79.850898,
+      "chainage_km": 142.5,
+      "dist_to_route_km": 1.34
+    },
+    {
+      "name": "Hotel Mahendra Elite",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "13/262 Government Hospital Road, Swarna Bharathi Nagar, Gudur, Tirupati, Andhra Pradesh, 524101",
+      "lat": 14.146909,
+      "lng": 79.849529,
+      "chainage_km": 142.5,
+      "dist_to_route_km": 1.49
+    },
+    {
+      "name": "Mayuri Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Balaji Nagar Road, E V Nagar, Gudur, Tirupati, Andhra Pradesh, 524101",
+      "lat": 14.145078,
+      "lng": 79.84968,
+      "chainage_km": 142.5,
+      "dist_to_route_km": 1.5
+    },
+    {
+      "name": "Indian Oil Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Naidupeta Road, Ashok Nagar, Gudur, Tirupati, Andhra Pradesh, 524101",
+      "lat": 14.154471,
+      "lng": 79.851991,
+      "chainage_km": 143.5,
+      "dist_to_route_km": 1.38
+    },
+    {
+      "name": "Essar Petrol Bunk",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Mini Bypass Road, Vinduru, Gudur, Tirupati, Andhra Pradesh, 524101",
+      "lat": 14.162441,
+      "lng": 79.854441,
+      "chainage_km": 144.9,
+      "dist_to_route_km": 0.66
+    },
+    {
+      "name": "Petrol Pump",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Manubolu, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524405",
+      "lat": 14.202654,
+      "lng": 79.876109,
+      "chainage_km": 149.6,
+      "dist_to_route_km": 0.12
+    },
+    {
+      "name": "NV Ramanaih And Com Iocl",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Gudur Road, Manubolu, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524405",
+      "lat": 14.211741,
+      "lng": 79.875791,
+      "chainage_km": 150.9,
+      "dist_to_route_km": 0.35
+    },
+    {
+      "name": "Sai Saketh & Co",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kagithalapuru, Manubolu, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524405",
+      "lat": 14.224745,
+      "lng": 79.880959,
+      "chainage_km": 152.2,
+      "dist_to_route_km": 0.12
+    },
+    {
+      "name": "Bharat Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kagithalapuru, Manubolu, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524405",
+      "lat": 14.226955,
+      "lng": 79.881584,
+      "chainage_km": 152.2,
+      "dist_to_route_km": 0.14
+    },
+    {
+      "name": "Sai Shakthi Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Guntur Chennai Highway, Kagithalapuru, Manubolu, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524405",
+      "lat": 14.224549,
+      "lng": 79.880858,
+      "chainage_km": 152.2,
+      "dist_to_route_km": 0.15
+    },
+    {
+      "name": "Guduru Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Kagithalapuru, Manubolu, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524405",
+      "lat": 14.227032,
+      "lng": 79.881748,
+      "chainage_km": 152.2,
+      "dist_to_route_km": 0.16
+    },
+    {
+      "name": "Rv Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Bandepalle, Manubolu, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524405",
+      "lat": 14.242231,
+      "lng": 79.887429,
+      "chainage_km": 154.2,
+      "dist_to_route_km": 0.09
+    },
+    {
+      "name": "VS Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Bandepalle, Manubolu, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524405",
+      "lat": 14.246876,
+      "lng": 79.8906,
+      "chainage_km": 154.2,
+      "dist_to_route_km": 0.54
+    },
+    {
+      "name": "P S Reddy's Petrol Plaza-Hindustan Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Great Northern Trunk Road, Gurivindapudi, Manubolu, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524405",
+      "lat": 14.265212,
+      "lng": 79.901876,
+      "chainage_km": 156.8,
+      "dist_to_route_km": 0.34
+    },
+    {
+      "name": "Reliance Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kanupur Bit II At Chowtapalem, Venkatachalam, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524324",
+      "lat": 14.301569,
+      "lng": 79.909959,
+      "chainage_km": 161.6,
+      "dist_to_route_km": 0.03
+    },
+    {
+      "name": "I-Roomz Vintage Inn",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Kakuturu, Venkatachalam, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524320",
+      "lat": 14.376373,
+      "lng": 79.931274,
+      "chainage_km": 170.2,
+      "dist_to_route_km": 0.26
+    },
+    {
+      "name": "Adhoc M G Brothers Fuel Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Gudur Road, Jyoti Nagar, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524001",
+      "lat": 14.388718,
+      "lng": 79.939243,
+      "chainage_km": 172.2,
+      "dist_to_route_km": 0.15
+    },
+    {
+      "name": "Petrol Pump",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Mahatma Gandhi Nagar, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524004",
+      "lat": 14.393227,
+      "lng": 79.942184,
+      "chainage_km": 172.6,
+      "dist_to_route_km": 0.03
+    },
+    {
+      "name": "Swathi Gas Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "G N T Road, Mahatma Gandhi Nagar, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524320",
+      "lat": 14.399613,
+      "lng": 79.947573,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 0.23
+    },
+    {
+      "name": "Bharat Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Ayyappa Temple Centre, Mahatma Gandhi Nagar, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524004",
+      "lat": 14.399653,
+      "lng": 79.947501,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 0.24
+    },
+    {
+      "name": "Hotel Presidents Inn",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Jyoti Nagar, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524004",
+      "lat": 14.397442,
+      "lng": 79.950836,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 0.25
+    },
+    {
+      "name": "Dsr Paradise",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Jyoti Nagar, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524004",
+      "lat": 14.402641,
+      "lng": 79.950628,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 0.59
+    },
+    {
+      "name": "Hotel SRI SAI Sidartha",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "G N T Road, Jyoti Nagar, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524320",
+      "lat": 14.402973,
+      "lng": 79.950758,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 0.63
+    },
+    {
+      "name": "Lodge And Hotel Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Thalpagiri Colony, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524004",
+      "lat": 14.403148,
+      "lng": 79.950374,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 0.63
+    },
+    {
+      "name": "Hotel Shanmuka",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Auto Nagar Main Road, Thalpagiri Colony, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524320",
+      "lat": 14.403476,
+      "lng": 79.948109,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 0.64
+    },
+    {
+      "name": "Hotel Ravi Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Grand Trunk Road, Thalpagiri Colony, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524320",
+      "lat": 14.403592,
+      "lng": 79.950703,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 0.69
+    },
+    {
+      "name": "Sai Bhavan",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Nh5, Venkata Reddy Nagar, Thalpagiri Colony, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524001",
+      "lat": 14.403801,
+      "lng": 79.950701,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 0.71
+    },
+    {
+      "name": "Annapurna Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Nh5, Venkata Reddy Nagar, Thalpagiri Colony, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524001",
+      "lat": 14.403839,
+      "lng": 79.950621,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 0.71
+    },
+    {
+      "name": "Hotel Abhi",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "G N T Road, Thalpagiri Colony, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524320",
+      "lat": 14.403821,
+      "lng": 79.951125,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 0.73
+    },
+    {
+      "name": "Shri Amaravathi Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "GNT Road, Thalpagiri Colony, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524004",
+      "lat": 14.40383,
+      "lng": 79.951155,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 0.73
+    },
+    {
+      "name": "Sri Balaji Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Grand Trunk Road, Thalpagiri Colony, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524320",
+      "lat": 14.404087,
+      "lng": 79.951092,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 0.75
+    },
+    {
+      "name": "Sri Rama Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "G N T Road, Thalpagiri Colony, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524320",
+      "lat": 14.404301,
+      "lng": 79.951501,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 0.79
+    },
+    {
+      "name": "Hotel Vandana Grand",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "G N T Road, Thyagaraya Nagar, Nellore, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524004",
+      "lat": 14.404234,
+      "lng": 79.951935,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 0.81
+    },
+    {
+      "name": "Deekay Agencies LPG Gas",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Gandhi Nagar Road, Thalpagiri Colony, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524004",
+      "lat": 14.406308,
+      "lng": 79.952791,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 1.05
+    },
+    {
+      "name": "Royal Park",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "23/958 G N T Road, Thyagaraya Nagar, Nellore, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524004",
+      "lat": 14.406135,
+      "lng": 79.953197,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 1.06
+    },
+    {
+      "name": "Rvn Grandnellore",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Thalpagiri Colony, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524004",
+      "lat": 14.4071,
+      "lng": 79.9511,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 1.07
+    },
+    {
+      "name": "OYO 37958 Rvn Guest Inn",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Thalpagiri Colony, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524004",
+      "lat": 14.407245,
+      "lng": 79.950965,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 1.09
+    },
+    {
+      "name": "Royal Park Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "G N T Road, Thalpagiri Colony, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524004",
+      "lat": 14.408725,
+      "lng": 79.953776,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 1.34
+    },
+    {
+      "name": "Raghavendra Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Vedayapalem, Thyagaraya Nagar, Nellore, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524001",
+      "lat": 14.409059,
+      "lng": 79.955138,
+      "chainage_km": 173.5,
+      "dist_to_route_km": 1.44
+    },
+    {
+      "name": "Global Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Mini Bipass Road, Kakutur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524003",
+      "lat": 14.402015,
+      "lng": 79.960921,
+      "chainage_km": 174.7,
+      "dist_to_route_km": 0.77
+    },
+    {
+      "name": "OYO 74790 Nandas Grand",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Kakutur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524003",
+      "lat": 14.392083,
+      "lng": 79.966389,
+      "chainage_km": 175.3,
+      "dist_to_route_km": 0.31
+    },
+    {
+      "name": "Nandas Grand Hotel Rooms Nellore",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Kakutur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524003",
+      "lat": 14.3921,
+      "lng": 79.9666,
+      "chainage_km": 175.3,
+      "dist_to_route_km": 0.32
+    },
+    {
+      "name": "Oyo",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Indira Nagar, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524003",
+      "lat": 14.432402,
+      "lng": 79.981916,
+      "chainage_km": 180.1,
+      "dist_to_route_km": 1.27
+    },
+    {
+      "name": "Hotel Sri Kanya Residency Nellore",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Harnathapuram, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524003",
+      "lat": 14.433941,
+      "lng": 79.992058,
+      "chainage_km": 180.9,
+      "dist_to_route_km": 0.45
+    },
+    {
+      "name": "AMR Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Muthukur Road, Harnathapuram, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524003",
+      "lat": 14.437819,
+      "lng": 79.991265,
+      "chainage_km": 180.9,
+      "dist_to_route_km": 0.74
+    },
+    {
+      "name": "Capital O 47377 Bhavani Guest Inn",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Harnathapuram, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524003",
+      "lat": 14.439623,
+      "lng": 79.993446,
+      "chainage_km": 180.9,
+      "dist_to_route_km": 0.78
+    },
+    {
+      "name": "Iroomz Hotel Sri Kanya Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Harnathapuram, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524003",
+      "lat": 14.440167,
+      "lng": 79.989844,
+      "chainage_km": 180.9,
+      "dist_to_route_km": 1.04
+    },
+    {
+      "name": "Bharat Petroleum Bunk",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Nellore Road, Ward 16, Nellore Rural, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524346",
+      "lat": 14.426367,
+      "lng": 80.002992,
+      "chainage_km": 180.9,
+      "dist_to_route_km": 1.05
+    },
+    {
+      "name": "Sai Sri Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Muthukur Road, Harnathapuram, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524003",
+      "lat": 14.439945,
+      "lng": 79.988304,
+      "chainage_km": 180.9,
+      "dist_to_route_km": 1.14
+    },
+    {
+      "name": "Vengamamaba Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Muthukur Road, Harnathapuram, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524003",
+      "lat": 14.440684,
+      "lng": 79.988161,
+      "chainage_km": 180.9,
+      "dist_to_route_km": 1.21
+    },
+    {
+      "name": "OYO 68631 Srikanya Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Muthukur Road, Harnathapuram, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524003",
+      "lat": 14.441282,
+      "lng": 79.987751,
+      "chainage_km": 180.9,
+      "dist_to_route_km": 1.28
+    },
+    {
+      "name": "Baba Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Chinthareddy Palem, Harnathapuram, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524001",
+      "lat": 14.441402,
+      "lng": 79.987622,
+      "chainage_km": 180.9,
+      "dist_to_route_km": 1.3
+    },
+    {
+      "name": "Sri Balaji Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Harinathapuram, Harnathapuram, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524001",
+      "lat": 14.441259,
+      "lng": 79.987353,
+      "chainage_km": 180.9,
+      "dist_to_route_km": 1.31
+    },
+    {
+      "name": "Om Sairam Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Katta Road, Harnathapuram, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524002",
+      "lat": 14.442328,
+      "lng": 79.988365,
+      "chainage_km": 180.9,
+      "dist_to_route_km": 1.33
+    },
+    {
+      "name": "Nellore Pumping Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Katta Road, Harnathapuram, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524002",
+      "lat": 14.442372,
+      "lng": 79.987885,
+      "chainage_km": 180.9,
+      "dist_to_route_km": 1.36
+    },
+    {
+      "name": "Srinivasa Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Muthukur Road, Harnathapuram, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524003",
+      "lat": 14.441822,
+      "lng": 79.987164,
+      "chainage_km": 180.9,
+      "dist_to_route_km": 1.37
+    },
+    {
+      "name": "Jv Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Mini Bypass Road, Ravindra Nagar, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524003",
+      "lat": 14.437786,
+      "lng": 79.983483,
+      "chainage_km": 180.9,
+      "dist_to_route_km": 1.46
+    },
+    {
+      "name": "Laxmi Prasanna Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Mini Bypass Road, Indira Nagar, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524003",
+      "lat": 14.436943,
+      "lng": 79.983103,
+      "chainage_km": 180.9,
+      "dist_to_route_km": 1.47
+    },
+    {
+      "name": "Sri Venkata Ramana Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Mini Bypass Road, Ravindra Nagar, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524003",
+      "lat": 14.437828,
+      "lng": 79.983357,
+      "chainage_km": 180.9,
+      "dist_to_route_km": 1.48
+    },
+    {
+      "name": "Hari Krishna Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Parachumvari Veedhi Road, Aditya Nagar, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524002",
+      "lat": 14.449948,
+      "lng": 79.993167,
+      "chainage_km": 182.0,
+      "dist_to_route_km": 1.32
+    },
+    {
+      "name": "Surya Petrol Pumps",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chennai Vijayawada Highway, Balaji Nagar, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524002",
+      "lat": 14.453733,
+      "lng": 80.008779,
+      "chainage_km": 183.6,
+      "dist_to_route_km": 0.07
+    },
+    {
+      "name": "Damavarapu Subbaiah Fillings",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kodur Road, Thana Street, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524002",
+      "lat": 14.459841,
+      "lng": 80.007049,
+      "chainage_km": 184.1,
+      "dist_to_route_km": 0.51
+    },
+    {
+      "name": "Indian Oil Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kodur Road, Thana Street, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524002",
+      "lat": 14.460082,
+      "lng": 80.006507,
+      "chainage_km": 184.1,
+      "dist_to_route_km": 0.58
+    },
+    {
+      "name": "Mastanamma Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Bangla Thota Main Road, Santha Pet East, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524002",
+      "lat": 14.463237,
+      "lng": 80.002145,
+      "chainage_km": 184.1,
+      "dist_to_route_km": 1.16
+    },
+    {
+      "name": "Sri Bhavani",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Mypadu Road, Ram Nagar, Nellore Rural, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524002",
+      "lat": 14.465187,
+      "lng": 80.010407,
+      "chainage_km": 185.0,
+      "dist_to_route_km": 0.26
+    },
+    {
+      "name": "Balaji Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Mypadu Road, Kisha Nagar, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524002",
+      "lat": 14.464433,
+      "lng": 80.00531,
+      "chainage_km": 185.0,
+      "dist_to_route_km": 0.81
+    },
+    {
+      "name": "Salam Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Mypadu Road, Kisha Nagar, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524002",
+      "lat": 14.464334,
+      "lng": 80.004712,
+      "chainage_km": 185.0,
+      "dist_to_route_km": 0.88
+    },
+    {
+      "name": "Sairam Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Mypadu Road, Allpruram, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524002",
+      "lat": 14.466418,
+      "lng": 80.021898,
+      "chainage_km": 185.0,
+      "dist_to_route_km": 0.99
+    },
+    {
+      "name": "Kpr Hotels",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Mypadu Road, Ram Nagar, Nellore Rural, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524002",
+      "lat": 14.464254,
+      "lng": 80.001714,
+      "chainage_km": 185.0,
+      "dist_to_route_km": 1.2
+    },
+    {
+      "name": "MG Brothers",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chennai Srikakulam Highway, Padugupadu, Kovur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524137",
+      "lat": 14.496642,
+      "lng": 79.999432,
+      "chainage_km": 188.7,
+      "dist_to_route_km": 0.12
+    },
+    {
+      "name": "Gowtham Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kovur Mini Bypass Road, Kovvur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524137",
+      "lat": 14.495634,
+      "lng": 79.991231,
+      "chainage_km": 188.7,
+      "dist_to_route_km": 0.98
+    },
+    {
+      "name": "Raja Rajeswari Traders",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kovvur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524005",
+      "lat": 14.495681,
+      "lng": 79.991022,
+      "chainage_km": 188.7,
+      "dist_to_route_km": 1.0
+    },
+    {
+      "name": "Sri Siridi Sai Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kovur Mini Bypass Road, Kovvur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524137",
+      "lat": 14.490942,
+      "lng": 79.990717,
+      "chainage_km": 188.7,
+      "dist_to_route_km": 1.17
+    },
+    {
+      "name": "BP Bunk",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kavali Road, Kovvur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524137",
+      "lat": 14.502557,
+      "lng": 79.991606,
+      "chainage_km": 189.8,
+      "dist_to_route_km": 0.54
+    },
+    {
+      "name": "Sai Ram Traders",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chennai Srikakulam Highway, Kovvur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524137",
+      "lat": 14.502439,
+      "lng": 79.991713,
+      "chainage_km": 189.8,
+      "dist_to_route_km": 0.54
+    },
+    {
+      "name": "Monalisa Fuels And Lubricants",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Padugupadu, Kovur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524137",
+      "lat": 14.507041,
+      "lng": 80.005922,
+      "chainage_km": 189.8,
+      "dist_to_route_km": 1.1
+    },
+    {
+      "name": "OYO 30925 Pvr Residency",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Badvel Nellore Road, Kovvur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524137",
+      "lat": 14.501512,
+      "lng": 79.985393,
+      "chainage_km": 189.8,
+      "dist_to_route_km": 1.2
+    },
+    {
+      "name": "Sai Laxmi Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Yellayapalem, Kodavalur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524366",
+      "lat": 14.518251,
+      "lng": 79.987925,
+      "chainage_km": 191.5,
+      "dist_to_route_km": 0.08
+    },
+    {
+      "name": "Chowdhary Brothers",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chennai Srikakulam Highway, Yellayapalem, Kodavalur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524137",
+      "lat": 14.518411,
+      "lng": 79.98797,
+      "chainage_km": 191.5,
+      "dist_to_route_km": 0.1
+    },
+    {
+      "name": "Kv And Sons Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "North Rajupalem, Kodavalur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524366",
+      "lat": 14.518844,
+      "lng": 79.988511,
+      "chainage_km": 191.5,
+      "dist_to_route_km": 0.16
+    },
+    {
+      "name": "Hotel Nellore Grand",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Chennai Srikakulam Highway, North Rajupalem, Kodavalur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524137",
+      "lat": 14.519479,
+      "lng": 79.988654,
+      "chainage_km": 191.5,
+      "dist_to_route_km": 0.23
+    },
+    {
+      "name": "NRL Bunk",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kavali Road, North Rajupalem, Kodavalur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524137",
+      "lat": 14.523491,
+      "lng": 79.988971,
+      "chainage_km": 192.0,
+      "dist_to_route_km": 0.12
+    },
+    {
+      "name": "Reliance Petroleum Limited",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Guntur Chennai Highway, Yellayapalem, Kodavalur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524366",
+      "lat": 14.532079,
+      "lng": 79.990333,
+      "chainage_km": 192.8,
+      "dist_to_route_km": 0.38
+    },
+    {
+      "name": "Jaya Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Guntur Chennai Highway, North Rajupalem, Kodavalur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524366",
+      "lat": 14.532561,
+      "lng": 79.990836,
+      "chainage_km": 193.6,
+      "dist_to_route_km": 0.42
+    },
+    {
+      "name": "Reddy Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Bodduvaripalem, Kodavalur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524319",
+      "lat": 14.552244,
+      "lng": 79.981123,
+      "chainage_km": 196.2,
+      "dist_to_route_km": 0.19
+    },
+    {
+      "name": "Sunil Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Bodduvaripalem, Kodavalur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524319",
+      "lat": 14.564897,
+      "lng": 79.986291,
+      "chainage_km": 197.4,
+      "dist_to_route_km": 0.22
+    },
+    {
+      "name": "Kishore Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Gandavaram, Kodavalur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524319",
+      "lat": 14.588573,
+      "lng": 79.981877,
+      "chainage_km": 201.3,
+      "dist_to_route_km": 0.95
+    },
+    {
+      "name": "Karthik And Company",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "NH16, Uchaguntapalem, Kodavalur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524240",
+      "lat": 14.621624,
+      "lng": 79.980383,
+      "chainage_km": 203.9,
+      "dist_to_route_km": 0.07
+    },
+    {
+      "name": "Kartik and Company Bharat Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Nh5 Guntur Chennai Highway, Bodduvaripalem, Kodavalur, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524319",
+      "lat": 14.615609,
+      "lng": 79.981411,
+      "chainage_km": 203.9,
+      "dist_to_route_km": 0.6
+    },
+    {
+      "name": "Raju Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Ulavapalle, Dagadarthi, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524142",
+      "lat": 14.739609,
+      "lng": 79.997531,
+      "chainage_km": 219.0,
+      "dist_to_route_km": 1.27
+    },
+    {
+      "name": "Sri Venkateswara Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chennai Vijayawada Highway, Ulavapalle, Dagadarthi, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524142",
+      "lat": 14.739128,
+      "lng": 79.997886,
+      "chainage_km": 219.0,
+      "dist_to_route_km": 1.32
+    },
+    {
+      "name": "Hotel Ramakrishna",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Kovurpalle, Bogole, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524142",
+      "lat": 14.760896,
+      "lng": 80.001772,
+      "chainage_km": 220.3,
+      "dist_to_route_km": 0.16
+    },
+    {
+      "name": "D S R Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Nh5, Viswanatha Rao Peta, Kovurpalle, Bogole, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524001",
+      "lat": 14.763914,
+      "lng": 79.990194,
+      "chainage_km": 220.3,
+      "dist_to_route_km": 1.3
+    },
+    {
+      "name": "BP Bunk",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kavali Road, Kovurpalle, Bogole, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524142",
+      "lat": 14.763881,
+      "lng": 79.989891,
+      "chainage_km": 220.3,
+      "dist_to_route_km": 1.33
+    },
+    {
+      "name": "Indian Oil Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kavali Road, Bitragunta, Bogole, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524142",
+      "lat": 14.778815,
+      "lng": 80.000261,
+      "chainage_km": 221.9,
+      "dist_to_route_km": 0.33
+    },
+    {
+      "name": "Sri Devi Agency, Iocl",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Bitragunta, Bogole, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524142",
+      "lat": 14.787977,
+      "lng": 79.998262,
+      "chainage_km": 222.8,
+      "dist_to_route_km": 0.44
+    },
+    {
+      "name": "Jk Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Bitragunta, Bogole, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524142",
+      "lat": 14.798742,
+      "lng": 79.996885,
+      "chainage_km": 224.4,
+      "dist_to_route_km": 0.01
+    },
+    {
+      "name": "Gurram Ravi Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Guntur Chennai Highway, Bitragunta, Bogole, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524142",
+      "lat": 14.798496,
+      "lng": 79.996788,
+      "chainage_km": 224.4,
+      "dist_to_route_km": 0.04
+    },
+    {
+      "name": "Mary Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Guntur Chennai Highway, Mungamur, Bogole, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524142",
+      "lat": 14.819579,
+      "lng": 79.994578,
+      "chainage_km": 226.4,
+      "dist_to_route_km": 0.34
+    },
+    {
+      "name": "Prudhvi Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Mungamur, Bogole, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524142",
+      "lat": 14.808245,
+      "lng": 79.995589,
+      "chainage_km": 226.4,
+      "dist_to_route_km": 0.93
+    },
+    {
+      "name": "MS Auto Care Center",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Guntur Chennai Highway, Gowravaram, Kavali, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524142",
+      "lat": 14.807973,
+      "lng": 79.995091,
+      "chainage_km": 226.4,
+      "dist_to_route_km": 0.96
+    },
+    {
+      "name": "Hotel White House",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Shanthi Nagar Road, Shanthi Nagar, Kavali, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524201",
+      "lat": 14.899875,
+      "lng": 79.991302,
+      "chainage_km": 235.3,
+      "dist_to_route_km": 1.14
+    },
+    {
+      "name": "Hotel Mythri",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Nh5 Guntur Chennai Highway, Pulla Reddy Nagar, Kavali, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524201",
+      "lat": 14.900703,
+      "lng": 79.992429,
+      "chainage_km": 235.3,
+      "dist_to_route_km": 1.16
+    },
+    {
+      "name": "Sri Venkataramana Filling Centre",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kavali Bit I, Kavali, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524201",
+      "lat": 14.903575,
+      "lng": 80.017845,
+      "chainage_km": 237.8,
+      "dist_to_route_km": 0.5
+    },
+    {
+      "name": "Ranga Agencies-Indian Oil Petrol Pump",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Nh5 Guntur Chennai Highway, Anemadugu, Kavali, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524203",
+      "lat": 14.931292,
+      "lng": 79.99557,
+      "chainage_km": 242.7,
+      "dist_to_route_km": 1.09
+    },
+    {
+      "name": "Namaskar International Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Anemadugu, Kavali, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524203",
+      "lat": 14.931049,
+      "lng": 79.995865,
+      "chainage_km": 242.7,
+      "dist_to_route_km": 1.1
+    },
+    {
+      "name": "Damisetty Srinivasa Naidu Filling Station-Hindustan Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Nh5 Guntur Chennai Highway, Anemadugu, Kavali, Sri Potti Sriramulu Nellore, Andhra Pradesh, 524201",
+      "lat": 14.947986,
+      "lng": 79.999023,
+      "chainage_km": 243.8,
+      "dist_to_route_km": 0.23
+    },
+    {
+      "name": "Bharath Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kavali To Ongole Road, Mocherla, Gudluru, Sri Potti Sriramulu Nellore, Andhra Pradesh, 523291",
+      "lat": 15.045667,
+      "lng": 80.000083,
+      "chainage_km": 254.8,
+      "dist_to_route_km": 0.16
+    },
+    {
+      "name": "NK Vppu Rao",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chennai Vijayawada Highway, Mocherla, Gudluru, Sri Potti Sriramulu Nellore, Andhra Pradesh, 523291",
+      "lat": 15.045232,
+      "lng": 80.000081,
+      "chainage_km": 254.8,
+      "dist_to_route_km": 0.2
+    },
+    {
+      "name": "Arun Kumar Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kavali To Ongole Road, Mocherla, Gudluru, Sri Potti Sriramulu Nellore, Andhra Pradesh, 523291",
+      "lat": 15.043951,
+      "lng": 79.999117,
+      "chainage_km": 254.8,
+      "dist_to_route_km": 0.35
+    },
+    {
+      "name": "Sri Sai Gautham Service",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Mocherla, Gudluru, Sri Potti Sriramulu Nellore, Andhra Pradesh, 523001",
+      "lat": 15.043677,
+      "lng": 79.999286,
+      "chainage_km": 254.8,
+      "dist_to_route_km": 0.38
+    },
+    {
+      "name": "MG Brother",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chennai Vijayawada Highway, K Rajupalem, Ulavapadu, Sri Potti Sriramulu Nellore, Andhra Pradesh, 523292",
+      "lat": 15.153783,
+      "lng": 80.007453,
+      "chainage_km": 267.2,
+      "dist_to_route_km": 0.36
+    },
+    {
+      "name": "Sri Ramachandra Petroleums-Hindustan Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Nh5 Guntur Chennai Highway, K Rajupalem, Ulavapadu, Sri Potti Sriramulu Nellore, Andhra Pradesh, 523292",
+      "lat": 15.159618,
+      "lng": 80.008384,
+      "chainage_km": 267.6,
+      "dist_to_route_km": 0.16
+    },
+    {
+      "name": "Bharat Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kavali To Ongole Road, Karedu, Ulavapadu, Sri Potti Sriramulu Nellore, Andhra Pradesh, 523292",
+      "lat": 15.186767,
+      "lng": 80.012151,
+      "chainage_km": 270.7,
+      "dist_to_route_km": 0.8
+    },
+    {
+      "name": "Rakhi Fuels Point",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chennai Vijayawada Highway, Singarayakonda, Prakasam, Andhra Pradesh, 523101",
+      "lat": 15.217949,
+      "lng": 80.018051,
+      "chainage_km": 275.0,
+      "dist_to_route_km": 0.04
+    },
+    {
+      "name": "Sri Poleramma Enterprises",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Trunk Road, Singarayakonda, Prakasam, Andhra Pradesh, 523101",
+      "lat": 15.245788,
+      "lng": 80.023941,
+      "chainage_km": 276.8,
+      "dist_to_route_km": 1.46
+    },
+    {
+      "name": "LV Subbareddy Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kavali To Ongole Road, Singarayakonda, Prakasam, Andhra Pradesh, 523101",
+      "lat": 15.245783,
+      "lng": 80.023833,
+      "chainage_km": 276.8,
+      "dist_to_route_km": 1.46
+    },
+    {
+      "name": "Balaji Baba Fuels-Indian Oil Petrol Pump",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Nh5 Guntur Chennai Highway, Singarayakonda, Prakasam, Andhra Pradesh, 523101",
+      "lat": 15.235314,
+      "lng": 80.018022,
+      "chainage_km": 277.2,
+      "dist_to_route_km": 0.18
+    },
+    {
+      "name": "Golla Cherichaiah",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Trunk Road, Mulaguntapadu, Singarayakonda, Prakasam, Andhra Pradesh, 523101",
+      "lat": 15.265245,
+      "lng": 80.025289,
+      "chainage_km": 282.1,
+      "dist_to_route_km": 0.85
+    },
+    {
+      "name": "Indian Oil Old Petrol Bunk",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Trunk Road, Singarayakonda, Prakasam, Andhra Pradesh, 523101",
+      "lat": 15.263184,
+      "lng": 80.025003,
+      "chainage_km": 282.1,
+      "dist_to_route_km": 0.96
+    },
+    {
+      "name": "Quality Fuel Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Guntur Chennai Highway, K Bitragunta, Zarugumalli, Prakasam, Andhra Pradesh, 523101",
+      "lat": 15.292558,
+      "lng": 80.027852,
+      "chainage_km": 284.5,
+      "dist_to_route_km": 0.44
+    },
+    {
+      "name": "Venkateshara Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Guntur Chennai Highway, K Bitragunta, Zarugumalli, Prakasam, Andhra Pradesh, 523101",
+      "lat": 15.293669,
+      "lng": 80.026794,
+      "chainage_km": 284.5,
+      "dist_to_route_km": 0.54
+    },
+    {
+      "name": "Bharat Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "K Bitragunta, Zarugumalli, Prakasam, Andhra Pradesh, 523274",
+      "lat": 15.293637,
+      "lng": 80.026726,
+      "chainage_km": 284.5,
+      "dist_to_route_km": 0.54
+    },
+    {
+      "name": "The Tangutur Lorry Owners",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Tangutur, Prakasam, Andhra Pradesh, 523274",
+      "lat": 15.334172,
+      "lng": 80.031077,
+      "chainage_km": 289.5,
+      "dist_to_route_km": 0.21
+    },
+    {
+      "name": "Shankar Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Tanguturu To Kavali Road, Tangutur, Prakasam, Andhra Pradesh, 523274",
+      "lat": 15.338947,
+      "lng": 80.033642,
+      "chainage_km": 289.5,
+      "dist_to_route_km": 0.79
+    },
+    {
+      "name": "Challapalli Oil Traders Indian Oil Bunk",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kondapai Road, Tangutur, Prakasam, Andhra Pradesh, 523274",
+      "lat": 15.343218,
+      "lng": 80.030469,
+      "chainage_km": 290.6,
+      "dist_to_route_km": 0.5
+    },
+    {
+      "name": "Krishna Reddy Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Tanguturu To Kavali Road, Tangutur, Prakasam, Andhra Pradesh, 523274",
+      "lat": 15.340251,
+      "lng": 80.033801,
+      "chainage_km": 290.6,
+      "dist_to_route_km": 0.89
+    },
+    {
+      "name": "Apsara Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Tanguturu To Kavali Road, Tangutur, Prakasam, Andhra Pradesh, 523274",
+      "lat": 15.341356,
+      "lng": 80.034661,
+      "chainage_km": 290.6,
+      "dist_to_route_km": 0.95
+    },
+    {
+      "name": "Sri Ram Narasimha Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Prathipati Venkata Subba Rao Complex Main Road, Tangutur, Prakasam, Andhra Pradesh, 523274",
+      "lat": 15.341319,
+      "lng": 80.034647,
+      "chainage_km": 290.6,
+      "dist_to_route_km": 0.95
+    },
+    {
+      "name": "Sri Lakshmi Sai Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Trunk Road, Tangutur, Prakasam, Andhra Pradesh, 523274",
+      "lat": 15.342112,
+      "lng": 80.034771,
+      "chainage_km": 291.3,
+      "dist_to_route_km": 0.91
+    },
+    {
+      "name": "Hotel Sarada Nivas",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Trunk Road, Tangutur, Prakasam, Andhra Pradesh, 523274",
+      "lat": 15.342082,
+      "lng": 80.034759,
+      "chainage_km": 291.3,
+      "dist_to_route_km": 0.91
+    },
+    {
+      "name": "Saradhamba Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Tanguturu To Ongole Road, Tangutur, Prakasam, Andhra Pradesh, 523274",
+      "lat": 15.342037,
+      "lng": 80.03474,
+      "chainage_km": 291.3,
+      "dist_to_route_km": 0.91
+    },
+    {
+      "name": "Hotel Jay Andhra",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Main Road, Tangutur, Prakasam, Andhra Pradesh, 523274",
+      "lat": 15.342388,
+      "lng": 80.035097,
+      "chainage_km": 291.3,
+      "dist_to_route_km": 0.92
+    },
+    {
+      "name": "Srinivasa Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Tanguturu To Ongole Road, Tangutur, Prakasam, Andhra Pradesh, 523274",
+      "lat": 15.342312,
+      "lng": 80.035062,
+      "chainage_km": 291.3,
+      "dist_to_route_km": 0.92
+    },
+    {
+      "name": "Sri Venkateswara Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Tanguturu To Kavali Road, Tangutur, Prakasam, Andhra Pradesh, 523274",
+      "lat": 15.341513,
+      "lng": 80.034735,
+      "chainage_km": 291.3,
+      "dist_to_route_km": 0.95
+    },
+    {
+      "name": "Reliance Petroleum Limited",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Trunk Road, Tangutur, Prakasam, Andhra Pradesh, 523274",
+      "lat": 15.352209,
+      "lng": 80.037629,
+      "chainage_km": 292.5,
+      "dist_to_route_km": 0.1
+    },
+    {
+      "name": "Reliance Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Ongole To Kavali Road, Tangutur, Prakasam, Andhra Pradesh, 523274",
+      "lat": 15.371062,
+      "lng": 80.041994,
+      "chainage_km": 294.8,
+      "dist_to_route_km": 0.17
+    },
+    {
+      "name": "Balaji Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Ongole To Kavali Road, Valluru, Tangutur, Prakasam, Andhra Pradesh, 523253",
+      "lat": 15.399267,
+      "lng": 80.039167,
+      "chainage_km": 297.7,
+      "dist_to_route_km": 0.06
+    },
+    {
+      "name": "Bharath Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chennai Vijayawada Highway, Valluru, Tangutur, Prakasam, Andhra Pradesh, 523272",
+      "lat": 15.398452,
+      "lng": 80.039786,
+      "chainage_km": 297.7,
+      "dist_to_route_km": 0.06
+    },
+    {
+      "name": "Babu Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chennai Vijayawada Highway, Valluru, Tangutur, Prakasam, Andhra Pradesh, 523272",
+      "lat": 15.399691,
+      "lng": 80.038921,
+      "chainage_km": 297.7,
+      "dist_to_route_km": 0.11
+    },
+    {
+      "name": "Swagath Retail Auto Let",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chennai Vijayawada Highway, Valluru, Tangutur, Prakasam, Andhra Pradesh, 523272",
+      "lat": 15.399671,
+      "lng": 80.039988,
+      "chainage_km": 297.7,
+      "dist_to_route_km": 0.13
+    },
+    {
+      "name": "Indian Oil Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Ongole To Kavali Road, Valluru, Tangutur, Prakasam, Andhra Pradesh, 523272",
+      "lat": 15.399951,
+      "lng": 80.039683,
+      "chainage_km": 297.7,
+      "dist_to_route_km": 0.14
+    },
+    {
+      "name": "Bharat Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Valluru, Tangutur, Prakasam, Andhra Pradesh, 523272",
+      "lat": 15.407934,
+      "lng": 80.038903,
+      "chainage_km": 298.8,
+      "dist_to_route_km": 0.04
+    },
+    {
+      "name": "Saidara Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chennai Vijayawada Highway, Valluru, Tangutur, Prakasam, Andhra Pradesh, 523272",
+      "lat": 15.407624,
+      "lng": 80.039497,
+      "chainage_km": 298.8,
+      "dist_to_route_km": 0.05
+    },
+    {
+      "name": "Rathyusha Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chennai Vijayawada Highway, Valluru, Tangutur, Prakasam, Andhra Pradesh, 523272",
+      "lat": 15.407895,
+      "lng": 80.038695,
+      "chainage_km": 298.8,
+      "dist_to_route_km": 0.07
+    },
+    {
+      "name": "Sri Valli Family Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Bypass Road, Valluru, Tangutur, Prakasam, Andhra Pradesh, 523272",
+      "lat": 15.407131,
+      "lng": 80.039191,
+      "chainage_km": 298.8,
+      "dist_to_route_km": 0.1
+    },
+    {
+      "name": "Oyo Spot On Hotel Maha Lakshmi",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Valluru, Tangutur, Prakasam, Andhra Pradesh, 523272",
+      "lat": 15.424465,
+      "lng": 80.040632,
+      "chainage_km": 300.3,
+      "dist_to_route_km": 0.3
+    },
+    {
+      "name": "Auto Care Centre-Hindustan Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Nh5 Guntur Chennai Highway, Valluru, Tangutur, Prakasam, Andhra Pradesh, 523272",
+      "lat": 15.427503,
+      "lng": 80.042268,
+      "chainage_km": 301.4,
+      "dist_to_route_km": 0.39
+    },
+    {
+      "name": "NRL Petrol Pump",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Valluru, Tangutur, Prakasam, Andhra Pradesh, 523272",
+      "lat": 15.436935,
+      "lng": 80.044819,
+      "chainage_km": 302.6,
+      "dist_to_route_km": 0.5
+    },
+    {
+      "name": "S L S Agencies",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Kottapattanam Road, Koppolu R, Ongole, Prakasam, Andhra Pradesh, 523182",
+      "lat": 15.491827,
+      "lng": 80.078028,
+      "chainage_km": 309.7,
+      "dist_to_route_km": 1.18
+    },
+    {
+      "name": "Hot Spot Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "East Kammapalem, Santhapet, Ongole, Prakasam, Andhra Pradesh, 523001",
+      "lat": 15.498487,
+      "lng": 80.056676,
+      "chainage_km": 309.7,
+      "dist_to_route_km": 1.25
+    },
+    {
+      "name": "H V R Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "East Kammapalem, Santhapet, Ongole, Prakasam, Andhra Pradesh, 523001",
+      "lat": 15.498601,
+      "lng": 80.056601,
+      "chainage_km": 309.7,
+      "dist_to_route_km": 1.26
+    },
+    {
+      "name": "K V R Non Ac Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Station Road, East Kammapalem, Ongole, Prakasam, Andhra Pradesh, 523001",
+      "lat": 15.499049,
+      "lng": 80.056555,
+      "chainage_km": 309.7,
+      "dist_to_route_km": 1.27
+    },
+    {
+      "name": "G V S Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Nh5, East Kammapalem, Santhapet, Ongole, Prakasam, Andhra Pradesh, 523001",
+      "lat": 15.498677,
+      "lng": 80.056555,
+      "chainage_km": 309.7,
+      "dist_to_route_km": 1.27
+    },
+    {
+      "name": "Kvr Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Railway Station Road, Santhapet, Ongole, Prakasam, Andhra Pradesh, 523001",
+      "lat": 15.498691,
+      "lng": 80.056501,
+      "chainage_km": 309.7,
+      "dist_to_route_km": 1.27
+    },
+    {
+      "name": "Sri Venkateswara Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Railway Station Road, Santhapet, Ongole, Prakasam, Andhra Pradesh, 523001",
+      "lat": 15.498966,
+      "lng": 80.056322,
+      "chainage_km": 309.7,
+      "dist_to_route_km": 1.3
+    },
+    {
+      "name": "Kims Cafeteria By Spice Touch Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "New Bypass Road, Mukthinutala Padu R, Ongole, Prakasam, Andhra Pradesh, 523001",
+      "lat": 15.534272,
+      "lng": 80.053987,
+      "chainage_km": 314.9,
+      "dist_to_route_km": 0.33
+    },
+    {
+      "name": "Mamta Agencies, Iocl",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Islampet, Ongole, Prakasam, Andhra Pradesh, 523001",
+      "lat": 15.528524,
+      "lng": 80.048596,
+      "chainage_km": 314.9,
+      "dist_to_route_km": 0.62
+    },
+    {
+      "name": "Bharat Petrol Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "North Bypass Road, Gopal Nagar, Ongole, Prakasam, Andhra Pradesh, 523001",
+      "lat": 15.522897,
+      "lng": 80.047227,
+      "chainage_km": 314.9,
+      "dist_to_route_km": 1.26
+    },
+    {
+      "name": "Chandra Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Auto Nagar Road, Throvagunta, Ongole, Prakasam, Andhra Pradesh, 523262",
+      "lat": 15.553722,
+      "lng": 80.056909,
+      "chainage_km": 317.1,
+      "dist_to_route_km": 0.23
+    },
+    {
+      "name": "S P S Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Auto Nagar Road, Throvagunta, Ongole, Prakasam, Andhra Pradesh, 523262",
+      "lat": 15.554973,
+      "lng": 80.055122,
+      "chainage_km": 317.1,
+      "dist_to_route_km": 0.37
+    },
+    {
+      "name": "Navyuga Petroleums",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Karavadi Road, Gudimella Padu, Ongole, Prakasam, Andhra Pradesh, 523262",
+      "lat": 15.551291,
+      "lng": 80.066011,
+      "chainage_km": 317.1,
+      "dist_to_route_km": 1.07
+    },
+    {
+      "name": "RK Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chennai Vijayawada Highway, Doddavarappadu, Maddipadu, Prakasam, Andhra Pradesh, 523211",
+      "lat": 15.592845,
+      "lng": 80.034177,
+      "chainage_km": 321.7,
+      "dist_to_route_km": 0.52
+    },
+    {
+      "name": "Sri Chakravathi Fuels",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chennai Vijayawada Highway, Seetharampuram, Maddipadu, Prakasam, Andhra Pradesh, 523211",
+      "lat": 15.605459,
+      "lng": 80.027641,
+      "chainage_km": 323.7,
+      "dist_to_route_km": 0.14
+    },
+    {
+      "name": "Cheerala Lakshmi Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Main Road, Seetharampuram, Maddipadu, Prakasam, Andhra Pradesh, 523211",
+      "lat": 15.602659,
+      "lng": 80.026437,
+      "chainage_km": 323.7,
+      "dist_to_route_km": 0.32
+    },
+    {
+      "name": "Sainada Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chennai Vijayawada Highway, Maddipadu, Prakasam, Andhra Pradesh, 523211",
+      "lat": 15.624389,
+      "lng": 80.020526,
+      "chainage_km": 325.8,
+      "dist_to_route_km": 0.22
+    },
+    {
+      "name": "Kalyani Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Marturu To Ongole Road, Maddipadu, Prakasam, Andhra Pradesh, 523211",
+      "lat": 15.638349,
+      "lng": 80.014436,
+      "chainage_km": 327.7,
+      "dist_to_route_km": 0.12
+    },
+    {
+      "name": "Joy N Joy Resort",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Keerthi Padu, Maddipadu, Prakasam, Andhra Pradesh, 523211",
+      "lat": 15.644931,
+      "lng": 80.016359,
+      "chainage_km": 327.9,
+      "dist_to_route_km": 0.75
+    },
+    {
+      "name": "Sri Hotel",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Nh5 Road, Keerthi Padu, Maddipadu, Prakasam, Andhra Pradesh, 523211",
+      "lat": 15.644917,
+      "lng": 80.016001,
+      "chainage_km": 328.3,
+      "dist_to_route_km": 0.72
+    },
+    {
+      "name": "Venkateswara Oil Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "NH5, Keerthi Padu, Maddipadu, Prakasam, Andhra Pradesh, 523211",
+      "lat": 15.648893,
+      "lng": 80.015415,
+      "chainage_km": 328.3,
+      "dist_to_route_km": 1.05
+    },
+    {
+      "name": "S R Fuel & Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Talluru Road, Doddavaram, Maddipadu, Prakasam, Andhra Pradesh, 523263",
+      "lat": 15.662204,
+      "lng": 79.953816,
+      "chainage_km": 335.2,
+      "dist_to_route_km": 0.09
+    },
+    {
+      "name": "M N R Petroleum & Fuels",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Vellam Palli Road, Thallur, Prakasam, Andhra Pradesh, 523264",
+      "lat": 15.734916,
+      "lng": 79.885308,
+      "chainage_km": 348.3,
+      "dist_to_route_km": 0.04
+    },
+    {
+      "name": "Saraswathi Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Thallur, Prakasam, Andhra Pradesh, 523001",
+      "lat": 15.738219,
+      "lng": 79.875902,
+      "chainage_km": 348.9,
+      "dist_to_route_km": 0.6
+    },
+    {
+      "name": "Ullagallu Filling Station Indian Oil Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Sh51 Vinukonda Darsi Road, Pedavullagallu, Mundlamuru, Prakasam, Andhra Pradesh, 523265",
+      "lat": 15.804145,
+      "lng": 79.758433,
+      "chainage_km": 366.5,
+      "dist_to_route_km": 0.23
+    },
+    {
+      "name": "Sri Varshini Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Chinnavullagallu, Mundlamuru, Prakasam, Andhra Pradesh, 523265",
+      "lat": 15.804605,
+      "lng": 79.763578,
+      "chainage_km": 366.5,
+      "dist_to_route_km": 0.33
+    },
+    {
+      "name": "Vishnu Lodge",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Station Road, Nuzendla, Palnadu, Andhra Pradesh, 506001",
+      "lat": 15.912897,
+      "lng": 79.739939,
+      "chainage_km": 380.4,
+      "dist_to_route_km": 0.48
+    },
+    {
+      "name": "La Parada",
+      "category": "Hotel / Resort",
+      "raw_type": "Hotel",
+      "address": "Nuzendla, Palnadu, Andhra Pradesh, 522660",
+      "lat": 15.912855,
+      "lng": 79.740005,
+      "chainage_km": 380.4,
+      "dist_to_route_km": 0.49
+    },
+    {
+      "name": "Priyanka Filing Station Indian Oil Petroleum",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Sh51 Vinukonda Darsi Road, Nuzendla, Palnadu, Andhra Pradesh, 522660",
+      "lat": 15.921399,
+      "lng": 79.738706,
+      "chainage_km": 380.4,
+      "dist_to_route_km": 0.84
+    },
+    {
+      "name": "Bala Ganesh Filling Station",
+      "category": "Fuel Pump / Plaza",
+      "raw_type": "Gas Station",
+      "address": "Vinukonda Road, Nuzendla, Palnadu, Andhra Pradesh, 522660",
+      "lat": 15.922661,
+      "lng": 79.739647,
+      "chainage_km": 380.4,
+      "dist_to_route_km": 1.01
+    }
+  ]
+}

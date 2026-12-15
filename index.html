@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NH 16 Corridor Studio — Chennai ⇄ Siruvapuri Temple ⇄ Andhra Pradesh</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-void: #050608;
+      --bg-surface: rgba(11, 13, 17, 0.94);
+      --bg-elevated: rgba(18, 21, 27, 0.92);
+      --bg-hover: rgba(255, 255, 255, 0.055);
+      --border-hairline: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+
+      --text-primary: #eceef2;
+      --text-secondary: #8a919e;
+      --text-tertiary: #555b66;
+
+      --accent-teal: #2dd4bf;
+      --accent-cyan: #38bdf8;
+      --accent-amber: #e5a93b;
+      --accent-coral: #e05252;
+      --accent-emerald: #34d399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body, html {
+      width: 100%; height: 100%; overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-void); color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* MAP CANVAS — Muted editorial dark contrast on tiles so data pops cleanly */
+    #map { width: 100vw; height: 100vh; background: var(--bg-void); z-index: 1; }
+    #map.draw-cursor { cursor: crosshair !important; }
+    #map.draw-cursor .leaflet-interactive, #map.draw-cursor .leaflet-marker-icon { pointer-events: none !important; }
+    .leaflet-tile-pane.muted-sat { filter: brightness(0.72) contrast(1.12) saturate(0.62); }
+    .leaflet-tile-pane.muted-dark { filter: brightness(0.88) contrast(1.08); }
+
+    svg.ico { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    /* TOP STUDIO TOOLBAR (Map-first, strictly flat & hairline bordered, zero KPI cards) */
+    .top-bar {
+      position: absolute; top: 10px; left: 10px; right: 10px; height: 42px;
+      background: var(--bg-surface); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline); border-radius: 6px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 10px; z-index: 1000;
+    }
+
+    .brand-cluster { display: flex; align-items: center; gap: 10px; flex-shrink: 0; margin-right: 12px; }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-emerald); }
+    .route-code {
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600;
+      color: var(--text-primary); letter-spacing: 0.4px;
+      padding: 2px 6px; border: 1px solid var(--border-strong); border-radius: 4px;
+      background: rgba(255,255,255,0.03);
+    }
+    .route-title { font-size: 12px; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .route-km { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--text-secondary); font-weight: 400; }
+
+    .toolbar-actions { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow-x: auto; }
+    .toolbar-actions::-webkit-scrollbar { display: none; }
+
+    .chip-btn {
+      height: 26px; padding: 0 8px; border-radius: 4px; border: 1px solid transparent;
+      background: transparent; color: var(--text-secondary);
+      font-size: 11px; font-weight: 500; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      white-space: nowrap; flex-shrink: 0; transition: all 0.14s ease;
+    }
+    .chip-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .chip-btn.active {
+      background: rgba(255, 255, 255, 0.08); border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .chip-btn.active-amber {
+      background: rgba(229, 169, 59, 0.12); border-color: rgba(229, 169, 59, 0.45);
+      color: var(--accent-amber);
+    }
+    .chip-btn.active-teal {
+      background: rgba(45, 212, 191, 0.12); border-color: rgba(45, 212, 191, 0.45);
+      color: var(--accent-teal);
+    }
+
+    .tb-sep { width: 1px; height: 16px; background: var(--border-hairline); margin: 0 4px; flex-shrink: 0; }
+
+    .studio-select {
+      height: 26px; background: var(--bg-elevated); border: 1px solid var(--border-hairline);
+      color: var(--text-primary); padding: 0 7px; border-radius: 4px; font-size: 11px;
+      font-family: 'Inter', sans-serif; outline: none; cursor: pointer; flex-shrink: 0;
+    }
+    .studio-select option { background: #0b0d11; color: var(--text-primary); }
+
+    .sync-tag {
+      height: 26px; padding: 0 8px; border-radius: 4px; border: 1px solid var(--border-hairline);
+      background: rgba(52, 211, 153, 0.06); color: var(--accent-emerald);
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .sync-tag:hover { border-color: rgba(52, 211, 153, 0.4); }
+
+    .primary-btn {
+      height: 26px; padding: 0 10px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2);
+      background: #eceef2; color: #050608; font-size: 11px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; flex-shrink: 0;
+    }
+    .primary-btn:hover { background: #ffffff; }
+
+    /* LEFT STUDIO ANALYTICS RAIL */
+    .left-rail {
+      position: absolute; top: 62px; left: 10px; bottom: 86px; width: 312px;
+      background: var(--bg-surface); backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hairline); border-radius: 6px; z-index: 999;
+      display: flex; flex-direction: column;
+      transform: translateX(0); transition: transform 0.25s ease;
+    }
+    .left-rail.collapsed { transform: translateX(-330px); pointer-events: none; }
+
+    .rail-head {
+      height: 36px; padding: 0 12px; border-bottom: 1px solid var(--border-hairline);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; font-weight: 600; color: var(--text-primary); letter-spacing: 0.2px;
+    }
+    .icon-btn {
+      width: 22px; height: 22px; border-radius: 4px; border: 1px solid transparent;
+      background: transparent; color: var(--text-secondary);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+    .rail-body { flex: 1; overflow-y: auto; padding: 10px 12px; }
+    .rail-body::-webkit-scrollbar { width: 4px; }
+    .rail-body::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 2px; }
+
+    .reopen-left-btn {
+      position: absolute; top: 62px; left: 10px; z-index: 998; height: 32px; padding: 0 10px;
+      background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 5px;
+      color: var(--text-primary); font-size: 11px; font-weight: 500; cursor: pointer;
+      display: none; align-items: center; gap: 6px;
+    }
+
+    .scope-strip {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 8px; border-radius: 4px; margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-hairline);
+      font-size: 10.5px; color: var(--text-secondary); font-family: 'JetBrains Mono', monospace;
+    }
+    .scope-strip.filtered {
+      background: rgba(45, 212, 191, 0.08); border-color: rgba(45, 212, 191, 0.35); color: var(--accent-teal);
+    }
+    .reset-sm {
+      background: transparent; border: 1px solid var(--border-strong); color: var(--text-primary);
+      font-size: 9.5px; font-weight: 600; padding: 2px 6px; border-radius: 3px; cursor: pointer;
+    }
+    .reset-sm:hover { background: var(--bg-hover); }
+
+    .metric-block {
+      padding: 9px 10px; border: 1px solid var(--border-hairline); border-radius: 5px;
+      background: var(--bg-elevated); margin-bottom: 8px;
+    }
+    .metric-label { font-size: 10px; color: var(--text-secondary); font-weight: 500; }
+    .metric-val { font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 600; color: var(--text-primary); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .metric-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-tertiary); margin-top: 2px; }
+
+    .metric-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+    .metric-sm { padding: 8px 9px; border: 1px solid var(--border-hairline); border-radius: 5px; background: var(--bg-elevated); }
+    .metric-sm-val { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: var(--text-primary); margin-top: 2px; }
+
+    .chart-card {
+      border: 1px solid var(--border-hairline); border-radius: 5px; background: var(--bg-elevated);
+      padding: 9px 10px; margin-bottom: 9px;
+    }
+    .chart-head { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
+    .bar-item { padding: 3px 4px; margin-bottom: 4px; border-radius: 3px; cursor: pointer; transition: background 0.12s; }
+    .bar-item:hover { background: var(--bg-hover); }
+    .bar-item.selected { background: rgba(45, 212, 191, 0.12); outline: 1px solid rgba(45, 212, 191, 0.45); }
+    .bar-top { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--text-secondary); margin-bottom: 3px; }
+    .bar-top strong { font-family: 'JetBrains Mono', monospace; color: var(--text-primary); font-weight: 500; }
+    .bar-bg { width: 100%; height: 4px; background: rgba(255, 255, 255, 0.06); border-radius: 2px; overflow: hidden; }
+    .bar-fg { height: 100%; border-radius: 2px; transition: width 0.25s ease; }
+
+    /* FLOATING TOP HUD: SPATIAL DRAW DOCK + ROUTE CHARGER SEARCH */
+    .map-hud-top {
+      position: absolute; top: 62px; left: 332px; right: 416px; z-index: 998;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+      pointer-events: none; transition: left 0.25s ease, right 0.25s ease;
+    }
+    .map-hud-top.shifted-left { left: 158px; }
+    .map-hud-top.shifted-right { right: 16px; }
+
+    .draw-dock {
+      height: 34px; pointer-events: auto;
+      background: var(--bg-surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline); border-radius: 5px;
+      padding: 0 6px; display: flex; align-items: center; gap: 4px;
+    }
+
+    .route-search-wrap {
+      position: relative; width: 256px; max-width: 100%; pointer-events: auto; flex-shrink: 1;
+    }
+    .route-search-box {
+      height: 34px; background: var(--bg-surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline); border-radius: 5px;
+      padding: 0 8px; display: flex; align-items: center; gap: 6px;
+    }
+    .route-search-box:focus-within { border-color: rgba(45, 212, 191, 0.55); }
+    .route-search-box input {
+      flex: 1; min-width: 0; background: transparent; border: none; outline: none;
+      color: var(--text-primary); font-size: 11.5px; font-family: 'Inter', sans-serif;
+    }
+    .route-search-box input::placeholder { color: var(--text-tertiary); }
+    .search-drop {
+      position: absolute; top: 38px; left: 0; right: 0; max-height: 320px; overflow-y: auto;
+      background: rgba(11, 13, 17, 0.98); border: 1px solid var(--border-strong);
+      border-radius: 5px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7); display: none; z-index: 1050;
+    }
+    .search-drop.open { display: block; }
+    .search-row {
+      padding: 7px 10px; border-bottom: 1px solid var(--border-hairline); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    }
+    .search-row:hover { background: var(--bg-hover); }
+    .search-foot {
+      padding: 6px 10px; background: rgba(45, 212, 191, 0.08); color: var(--accent-teal);
+      font-size: 10.5px; font-family: 'JetBrains Mono', monospace; cursor: pointer; text-align: center;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .search-foot:hover { background: rgba(45, 212, 191, 0.14); }
+
+    .calib-card {
+      padding: 8px 9px; border-radius: 5px; margin-bottom: 8px;
+      border: 1px solid var(--border-hairline); background: rgba(255, 255, 255, 0.025);
+    }
+    .calib-card.removed { border-color: rgba(224, 82, 82, 0.4); background: rgba(224, 82, 82, 0.07); }
+    .calib-card.verified { border-color: rgba(52, 211, 153, 0.4); background: rgba(52, 211, 153, 0.07); }
+    .hist-wrap { margin-top: 8px; border-top: 1px solid var(--border-hairline); padding-top: 7px; }
+    .hist-row {
+      padding: 5px 7px; border: 1px solid var(--border-hairline); border-radius: 4px;
+      background: rgba(255, 255, 255, 0.02); margin-top: 4px; font-size: 10px;
+    }
+
+    .tool-btn {
+      height: 24px; padding: 0 8px; border-radius: 4px; border: 1px solid transparent;
+      background: transparent; color: var(--text-secondary); font-size: 11px; font-weight: 500;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    }
+    .tool-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .tool-btn.active {
+      background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.5); color: var(--accent-teal);
+    }
+
+    .margin-wrap {
+      display: none; align-items: center; gap: 6px; padding-left: 8px;
+      border-left: 1px solid var(--border-hairline); font-size: 10.5px;
+      color: var(--text-secondary); font-family: 'JetBrains Mono', monospace;
+    }
+    .margin-wrap.visible { display: flex; }
+    .margin-wrap input[type=range] { width: 68px; accent-color: var(--accent-teal); cursor: pointer; }
+
+    .draw-hint {
+      position: absolute; top: 102px; left: 332px; z-index: 997;
+      background: var(--bg-surface); border: 1px solid rgba(45, 212, 191, 0.45);
+      color: var(--accent-teal); font-size: 10.5px; font-family: 'JetBrains Mono', monospace;
+      padding: 4px 9px; border-radius: 4px; display: none;
+    }
+
+    /* RIGHT COLLAPSIBLE INSPECTOR RAIL */
+    .right-rail {
+      position: absolute; top: 62px; right: 10px; bottom: 86px; width: 396px;
+      max-width: calc(100vw - 20px); background: var(--bg-surface); backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hairline); border-radius: 6px; z-index: 1000;
+      display: flex; flex-direction: column;
+      transform: translateX(0); transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+    .right-rail.collapsed { transform: translateX(420px); pointer-events: none; opacity: 0; }
+
+    .tabs-bar {
+      display: flex; padding: 5px 8px; gap: 3px; border-bottom: 1px solid var(--border-hairline);
+      background: rgba(0, 0, 0, 0.25); overflow-x: auto;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      height: 24px; padding: 0 8px; border-radius: 4px; border: 1px solid transparent;
+      background: transparent; color: var(--text-secondary); font-size: 10.5px; font-weight: 500;
+      cursor: pointer; white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--text-primary); background: var(--bg-hover); }
+    .tab-btn.active { background: rgba(255, 255, 255, 0.08); border-color: var(--border-strong); color: var(--text-primary); }
+
+    .tab-pane { flex: 1; overflow-y: auto; padding: 11px 12px; }
+    .tab-pane::-webkit-scrollbar { width: 4px; }
+    .tab-pane::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 2px; }
+
+    /* BOTTOM LINEAR CORRIDOR STRIP (Clean technical timeline) */
+    .bottom-strip {
+      position: absolute; bottom: 10px; left: 10px; right: 10px; height: 66px;
+      background: var(--bg-surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline); border-radius: 6px;
+      padding: 7px 14px; z-index: 1000; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .strip-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-secondary);
+    }
+    .legend-cluster { display: flex; align-items: center; gap: 14px; }
+    .legend-key { display: flex; align-items: center; gap: 5px; }
+    .dot-k { width: 6px; height: 6px; border-radius: 50%; }
+
+    .track-wrap { position: relative; height: 30px; display: flex; align-items: center; }
+    .track-axis { position: absolute; left: 0; right: 0; height: 2px; background: rgba(255, 255, 255, 0.14); }
+    .track-node { position: absolute; transform: translateX(-50%); top: 50%; margin-top: -4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+    .track-pin { width: 8px; height: 8px; border-radius: 50%; background: var(--bg-void); border: 1.5px solid var(--accent-cyan); }
+    .track-node.rec .track-pin { width: 10px; height: 10px; margin-top: -1px; border-color: var(--accent-amber); background: var(--accent-amber); }
+    .track-lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text-tertiary); white-space: nowrap; position: absolute; top: 12px; }
+    .track-node.rec .track-lbl { top: auto; bottom: 13px; color: var(--accent-amber); font-weight: 600; }
+
+    /* STRUCTURED POPUPS & CARDS */
+    .leaflet-popup-content-wrapper {
+      background: #0c0e13 !important; color: var(--text-primary) !important;
+      border: 1px solid var(--border-strong) !important; border-radius: 6px !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8) !important; padding: 0 !important;
+    }
+    .leaflet-popup-content { margin: 11px 13px !important; min-width: 285px; max-width: 340px; }
+    .leaflet-popup-tip { background: #0c0e13 !important; border: 1px solid var(--border-strong) !important; }
+    .leaflet-tooltip {
+      background: #0c0e13 !important; color: var(--text-primary) !important;
+      border: 1px solid var(--border-strong) !important; border-radius: 4px !important;
+      font-size: 11px !important; box-shadow: 0 6px 16px rgba(0,0,0,0.7) !important;
+    }
+
+    .spec-tbl { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 11px; }
+    .spec-tbl td { padding: 3.5px 0; border-bottom: 1px solid var(--border-hairline); }
+    .spec-tbl td:first-child { color: var(--text-secondary); }
+    .spec-tbl td:last-child { text-align: right; font-family: 'JetBrains Mono', monospace; color: var(--text-primary); font-weight: 500; }
+
+    .bay-row { border: 1px solid var(--border-hairline); border-radius: 4px; background: rgba(255,255,255,0.02); padding: 6px 8px; margin-top: 5px; }
+    .bay-top { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; }
+    .st-tag { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600; padding: 1px 5px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; }
+    .st-chg { color: var(--accent-amber); background: rgba(229, 169, 59, 0.14); }
+    .st-avl { color: var(--accent-emerald); background: rgba(52, 211, 153, 0.12); }
+    .st-flt { color: var(--accent-coral); background: rgba(224, 82, 82, 0.12); }
+
+    .list-row {
+      border: 1px solid var(--border-hairline); border-radius: 5px; background: var(--bg-elevated);
+      padding: 8px 10px; margin-bottom: 6px; cursor: pointer; transition: border-color 0.12s;
+    }
+    .list-row:hover { border-color: var(--border-strong); }
+
+    .slider-row { margin-bottom: 7px; }
+    .slider-top { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--text-secondary); margin-bottom: 2px; }
+    .slider-top span:last-child { font-family: 'JetBrains Mono', monospace; color: var(--text-primary); }
+    .slider-row input[type=range] { width: 100%; accent-color: var(--accent-amber); height: 4px; cursor: pointer; }
+    .reason-box {
+      margin-top: 6px; padding: 6px 8px; border-radius: 4px;
+      background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border-hairline);
+      font-size: 10.5px; line-height: 1.45; color: var(--text-secondary);
+    }
+    .reason-head {
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600;
+      color: var(--accent-teal); letter-spacing: 0.3px; margin-bottom: 4px;
+    }
+    .reason-pt { margin-bottom: 2px; }
+    .reason-pt strong { color: var(--text-primary); font-weight: 600; }
+    .reason-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .reason-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px; padding: 1px 5px;
+      border-radius: 3px; border: 1px solid var(--border-hairline); color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.02);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="map"></div>
+
+  <!-- TOP STUDIO BAR (Clean technical aesthetic, zero emoji clutter) -->
+  <header class="top-bar">
+    <div class="brand-cluster">
+      <div class="live-dot"></div>
+      <span class="route-code">NH 16</span>
+      <div class="route-title">
+        Chennai — Siruvapuri — Andhra Pradesh
+        <span class="route-km" id="corridor-total-km-hdr">380.4 km</span>
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <button class="chip-btn active" id="chip-tolls" onclick="toggleLayer('tolls')">Tolls (6)</button>
+      <button class="chip-btn active" id="chip-chargers" onclick="toggleLayer('chargers')"><span id="chip-stations-label">Stations (...)</span></button>
+      <button class="chip-btn" id="chip-dc-only" onclick="toggleDcOnly()">DC Fast Only</button>
+      <button class="chip-btn active" id="chip-gaps" onclick="toggleLayer('gaps')">DC Voids</button>
+      <button class="chip-btn" id="chip-score-map" onclick="toggleScoreLayer()">Score Heat</button>
+      <button class="chip-btn active-amber" id="chip-recs" onclick="toggleLayer('recs')"><span id="chip-recs-label">Targets (...)</span></button>
+
+      <div class="tb-sep"></div>
+
+      <select class="studio-select" id="basemap-select" onchange="changeBasemap(this.value)" style="max-width: 122px;">
+        <option value="esri_dark">Obsidian GIS</option>
+        <option value="google_hybrid">Satellite Hybrid</option>
+        <option value="google_sat">Satellite Pure</option>
+        <option value="google_roads">Road Network</option>
+      </select>
+
+      <select class="studio-select" id="quick-jump" onchange="jumpToLocation(this.value)" style="max-width: 146px;">
+        <option value="">Jump KM...</option>
+        <option value="0">0 km — Chennai</option>
+        <option value="22.3">22.3 km — Nallur Toll</option>
+        <option value="37.2">37.2 km — Siruvapuri Temple</option>
+        <option value="93.3">93.3 km — Sullurpeta Toll</option>
+        <option value="132.2">132.2 km — Budanam Toll</option>
+        <option value="164.4">164.4 km — Nellore (Venkatachalam)</option>
+        <option value="231.2">231.2 km — Kavali (Musunuru)</option>
+        <option value="309.4">309.4 km — Ongole (Tangutur)</option>
+        <option value="380.4">380.4 km — Andhra Pradesh</option>
+      </select>
+
+      <button class="sync-tag" id="sync-pill" onclick="triggerManualSync()">
+        <span id="sync-text">25s LIVE</span>
+      </button>
+
+      <button class="primary-btn" onclick="openDrawerTab('recs')">Best Spots</button>
+      <button class="chip-btn active" onclick="toggleSideDrawer()">Inspector</button>
+    </div>
+  </header>
+
+  <button class="reopen-left-btn" id="reopen-left-btn" onclick="toggleLeftPanel()">
+    <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+    Charts
+  </button>
+
+  <!-- LEFT ANALYTICS RAIL -->
+  <aside class="left-rail" id="left-studio-panel">
+    <div class="rail-head">
+      <span>Corridor Live Usage</span>
+      <button class="icon-btn" onclick="toggleLeftPanel()" title="Collapse">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="rail-body">
+      <div class="scope-strip" id="scope-banner">
+        <span id="scope-text">NH 16 CORRIDOR (LOCAL 1-DAY)</span>
+        <button class="reset-sm" id="clear-scope-btn" onclick="clearAllFilters()" style="display: none;">Reset</button>
+      </div>
+
+      <div class="metric-block">
+        <div class="metric-label">Real-Time Active Charging &amp; Draw</div>
+        <div class="metric-val" id="kpi-live-kw" style="color:var(--accent-amber);">0 kW</div>
+        <div class="metric-sub" id="kpi-live-sub">0 active sessions right now</div>
+      </div>
+
+      <div class="metric-block">
+        <div class="metric-label">Actual Observed Usage (Today / 24h)</div>
+        <div class="metric-val" id="kpi-actual-kwh">0.0 kWh</div>
+        <div class="metric-sub" id="kpi-actual-sub">0 observed sessions • 0.0h tracked</div>
+      </div>
+
+      <div class="metric-block" style="border-color:rgba(167,139,250,0.35);background:rgba(167,139,250,0.06);cursor:pointer;" onclick="focusSiruvapuriTemple()">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="metric-label" style="color:#c4b5fd;">Siruvapuri Temple Radar</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#c4b5fd;">KM 37.2</span>
+        </div>
+        <div class="metric-sub" id="kpi-temple-line" style="color:var(--text-primary);margin-top:3px;">Scanning chargers around temple...</div>
+      </div>
+
+      <div class="metric-row-2">
+        <div class="metric-sm">
+          <div class="metric-label">Stations</div>
+          <div class="metric-sm-val" id="kpi-stns-count">0</div>
+        </div>
+        <div class="metric-sm">
+          <div class="metric-label">Guns (OK / Flt)</div>
+          <div class="metric-sm-val" id="kpi-guns-count" style="font-size: 11px;">0</div>
+        </div>
+      </div>
+
+      <div class="metric-block">
+        <div class="metric-label">Daily Highway Traffic (NH 16 Tolls)</div>
+        <div class="metric-sm-val" id="kpi-daily-traffic" style="font-size:15px;color:var(--accent-cyan);">32,250 / day</div>
+        <div class="metric-sub" id="kpi-traffic-sub">Peak: Nallur Toll (38,000 veh/d)</div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-head"><span>Power &amp; Speed Tier</span><span style="color:var(--text-tertiary);font-weight:400;">Click to filter</span></div>
+        <div id="chart-speed-bars"></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-head"><span>All CPOs &amp; Local Operators</span><span style="color:var(--text-tertiary);font-weight:400;">Stations</span></div>
+        <div id="chart-cpo-bars"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- FLOATING SPATIAL & ROUTE SEARCH HUD -->
+  <div class="map-hud-top" id="map-hud-top">
+    <div class="draw-dock" id="map-draw-dock">
+      <button class="tool-btn active" id="tool-pan" onclick="setDrawTool('pan')">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+        Select
+      </button>
+      <button class="tool-btn" id="tool-rect" onclick="setDrawTool('rect')">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/></svg>
+        Box
+      </button>
+      <button class="tool-btn" id="tool-poly" onclick="setDrawTool('poly')">
+        <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 22 8.5 18 21 6 21 2 8.5 12 2"/></svg>
+        Polygon
+      </button>
+      <button class="tool-btn" id="tool-ruler" onclick="setDrawTool('ruler')">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M2 12h20M6 8v8M18 8v8"/></svg>
+        Stretch Margin
+      </button>
+
+      <div class="margin-wrap" id="margin-slider-wrap">
+        <span>±</span>
+        <input type="range" id="stretch-margin-km" min="2" max="30" value="8" oninput="updateMarginValue(this.value)">
+        <span id="stretch-margin-label" style="color: var(--accent-teal);">8 km</span>
+      </div>
+
+      <button class="reset-sm" id="finish-poly-btn" onclick="finishPolyDraw()" style="display:none;color:var(--accent-teal);border-color:rgba(45,212,191,0.45);">Finish</button>
+      <button class="reset-sm" id="clear-draw-btn" onclick="clearSpatialSelection()" style="display:none;color:var(--accent-coral);border-color:rgba(224,82,82,0.4);">Clear</button>
+    </div>
+
+    <div class="route-search-wrap" id="route-search-wrap">
+      <div class="route-search-box">
+        <svg class="ico" style="color:var(--text-tertiary);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="route-charger-search" placeholder="Search highway chargers, CPO, KM..."
+               oninput="onRouteSearchInput(this.value)" onfocus="onRouteSearchInput(this.value)"
+               onkeydown="if(event.key==='Enter'){applyRouteSearchToMap(this.value);} else if(event.key==='Escape'){closeRouteSearchDrop();}">
+        <button class="icon-btn" id="route-search-clear" onclick="clearRouteSearch()" style="display:none;width:18px;height:18px;" title="Clear search">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="search-drop" id="route-search-dropdown"></div>
+    </div>
+  </div>
+  <div class="draw-hint" id="draw-hint-pill"></div>
+
+  <!-- RIGHT INSPECTOR RAIL -->
+  <aside class="right-rail" id="side-drawer">
+    <div class="rail-head">
+      <span>Corridor Inspector</span>
+      <button class="icon-btn" onclick="toggleSideDrawer()" title="Close">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="tabs-bar">
+      <button class="tab-btn active" id="tab-live" onclick="switchTab('live')">Live (<span id="live-count-badge">0</span>)</button>
+      <button class="tab-btn" id="tab-recs" onclick="switchTab('recs')">Scoring</button>
+      <button class="tab-btn" id="tab-stretch" onclick="switchTab('stretch')">Stretch</button>
+      <button class="tab-btn" id="tab-chargers" onclick="switchTab('chargers')"><span id="tab-stations-label">Stations</span></button>
+      <button class="tab-btn" id="tab-tolls" onclick="switchTab('tolls')">Tolls</button>
+      <button class="tab-btn" id="tab-legal" onclick="switchTab('legal')">Sources</button>
+    </div>
+
+    <div class="tab-pane" id="content-live">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span id="live-status-meta" style="font-size:10.5px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;">Polling every 25s</span>
+        <button class="reset-sm" onclick="fetchLiveSessions()">Refresh</button>
+      </div>
+      <div id="live-sessions-stream"></div>
+    </div>
+
+    <div class="tab-pane" id="content-recs" style="display:none;">
+      <div style="border:1px solid var(--border-hairline);border-radius:5px;background:var(--bg-elevated);padding:9px 10px;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:11px;font-weight:600;color:var(--accent-amber);">Site Opportunity Weights (0–100)</span>
+          <button class="reset-sm" onclick="resetScoringWeights()">Default</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;">
+          <div class="slider-row" style="margin-bottom:0;"><div class="slider-top"><span>EV Traffic</span><span id="w-lbl-traffic">30%</span></div><input type="range" id="w-traffic" min="0" max="50" value="30" oninput="recomputeScoresLive()"></div>
+          <div class="slider-row" style="margin-bottom:0;"><div class="slider-top"><span>>=50kW DC Void</span><span id="w-lbl-void">25%</span></div><input type="range" id="w-void" min="0" max="50" value="25" oninput="recomputeScoresLive()"></div>
+          <div class="slider-row" style="margin-bottom:0;"><div class="slider-top"><span>Fault Deficit</span><span id="w-lbl-fault">20%</span></div><input type="range" id="w-fault" min="0" max="50" value="20" oninput="recomputeScoresLive()"></div>
+          <div class="slider-row" style="margin-bottom:0;"><div class="slider-top"><span>Temple / Node</span><span id="w-lbl-node">15%</span></div><input type="range" id="w-node" min="0" max="40" value="15" oninput="recomputeScoresLive()"></div>
+          <div class="slider-row" style="margin-bottom:0;"><div class="slider-top"><span>Dwell Anchor</span><span id="w-lbl-anchor">10%</span></div><input type="range" id="w-anchor" min="0" max="30" value="10" oninput="recomputeScoresLive()"></div>
+          <div class="slider-row" style="margin-bottom:0;"><div class="slider-top"><span>Min Void Gate</span><span id="w-lbl-gate">30 km</span></div><input type="range" id="w-gate" min="10" max="40" step="5" value="30" oninput="recomputeScoresLive()"></div>
+        </div>
+      </div>
+
+      <div style="font-size:10.5px;font-weight:600;color:var(--accent-amber);margin-bottom:6px;" id="recs-heading">LIVE 30KM-GATED DEPLOYMENT TARGETS</div>
+      <div id="recs-list" style="margin-bottom:12px;"></div>
+
+      <div style="font-size:10.5px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">TOP QUALIFIED 5-KM SEGMENTS (&gt;=30 KM WORKING DC VOID)</div>
+      <div id="scored-top-list"></div>
+    </div>
+
+    <div class="tab-pane" id="content-stretch" style="display:none;">
+      <div id="stretch-report-body">
+        <div style="border:1px dashed var(--border-strong);border-radius:5px;padding:14px;text-align:center;">
+          <div style="font-size:12px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">Spatial &amp; Stretch Analysis</div>
+          <div style="font-size:11px;color:var(--text-secondary);line-height:1.5;margin-bottom:10px;">
+            Select <strong>Stretch Margin</strong> on the top-left dock to pick Point A and Point B along NH 16, or use <strong>Box</strong> / <strong>Polygon</strong> to slice any stretch or city area.
+          </div>
+          <button class="primary-btn" onclick="setDrawTool('ruler')">Start Stretch Selection</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="content-chargers" style="display:none;">
+      <div style="display:flex;gap:6px;margin-bottom:8px;">
+        <select class="studio-select" id="station-type-filter" onchange="filterStationsByType(this.value)" style="flex:1;">
+          <option value="ALL">All Venue Types</option>
+          <option value="Highway Dhaba / Food Hub">Highway Dhabas / Food</option>
+          <option value="Transit Hotel / Stay">Transit Hotels</option>
+          <option value="Fuel Outlet / Mobility Plaza">Fuel Outlets / COCOs</option>
+          <option value="Commercial / CPO Hub">Commercial Hubs</option>
+          <option value="Temple Vicinity Charger">Temple Vicinity</option>
+          <option value="Auto Dealership / Fleet Hub">Auto Dealership</option>
+          <option value="Local / Independent Charger">Local / Independent</option>
+        </select>
+        <input type="text" id="charger-search" placeholder="Filter..." onkeyup="filterChargers(this.value)"
+               style="width:120px;height:26px;background:var(--bg-elevated);border:1px solid var(--border-hairline);border-radius:4px;padding:0 8px;color:var(--text-primary);font-size:11px;outline:none;">
+      </div>
+      <div id="chargers-list"></div>
+    </div>
+
+    <div class="tab-pane" id="content-tolls" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:10.5px;color:var(--text-secondary);">NHAI TIS AADT Volume</span>
+        <input type="text" id="toll-search" placeholder="Search plaza..." onkeyup="filterTolls(this.value)"
+               style="width:130px;height:24px;background:var(--bg-elevated);border:1px solid var(--border-hairline);border-radius:4px;padding:0 8px;color:var(--text-primary);font-size:11px;outline:none;">
+      </div>
+      <table class="spec-tbl" style="margin-top:0;">
+        <thead><tr style="border-bottom:1px solid var(--border-strong);color:var(--text-tertiary);font-size:10px;"><th style="text-align:left;padding:5px 0;">Plaza</th><th>KM</th><th style="text-align:right;">Cars/Day</th><th style="text-align:right;">Fee</th></tr></thead>
+        <tbody id="tolls-table-body"></tbody>
+      </table>
+    </div>
+
+    <div class="tab-pane" id="content-legal" style="display:none;">
+      <div style="border:1px solid var(--border-hairline);border-radius:5px;background:var(--bg-elevated);padding:10px;margin-bottom:10px;font-size:11px;color:var(--text-secondary);line-height:1.5;">
+        <strong style="color:var(--text-primary);">Telemetry &amp; Compliance Boundary</strong><br>
+        • Statiq, Tata Power EZ Charge, ChargeZone, chargeMOD, IOCL, HPCL, BPCL &amp; local Tamil Nadu / AP hubs poll live locally on port 8092 (actual observed usage only).<br>
+        • Individual vehicle license plates (FASTag) &amp; private user charging tokens are protected under India's DPDP Act, 2023.
+      </div>
+      <div id="sources-list"></div>
+    </div>
+  </aside>
+
+  <!-- BOTTOM TECHNICAL CORRIDOR AXIS -->
+  <div class="bottom-strip">
+    <div class="strip-meta">
+      <div>NH 16 LINEAR AXIS <span style="color:var(--text-primary);" id="ribbon-km-span">(0 km Kolkata — 380.4 km New Delhi)</span></div>
+      <div class="legend-cluster">
+        <span class="legend-key"><span class="dot-k" style="background:var(--accent-cyan);"></span> NHAI Toll</span>
+        <span class="legend-key"><span class="dot-k" style="background:var(--accent-emerald);"></span> <span id="legend-stations-count">--</span> Highway Stations</span>
+        <span class="legend-key"><span class="dot-k" style="background:var(--accent-coral);"></span> >=50kW DC Void</span>
+        <span class="legend-key"><span class="dot-k" style="background:#a78bfa;"></span> Siruvapuri Temple</span>
+        <span class="legend-key"><span class="dot-k" style="background:var(--accent-amber);"></span> Priority Target</span>
+      </div>
+    </div>
+    <div class="track-wrap" id="ribbon-nodes-container">
+      <div class="track-axis"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    let map, basemaps = {}, currentBasemap = 'esri_dark';
+    let corridorData = null;
+    let layers = { route: null, gapZones: null, tolls: null, temple: null, chargers: null, recs: null, scoreBins: null, drawLayer: null };
+    let layerVisibility = { tolls: true, chargers: true, gaps: true, recs: true, scoreBins: false };
+    let markersMap = {};
+
+    let showDcFastOnly = false;
+    let activeSpeedFilter = null, activeCpoFilter = null, activeRevFilter = null, activeSearchFilter = '';
+    let currentDrawTool = 'pan';
+    let spatialPolygon = null, rulerPoints = [], rulerLabels = [null, null], rulerMarginKm = 8;
+    let isDrawingRect = false, rectStart = null, activeRect = null, isMovingRect = false, rectMoveStart = null;
+    let polyPoints = [], tempPolyLine = null, rulerTempLine = null;
+    let isDraggingPoly = false, polyDragStartPx = null, polyLassoMoved = false, polyLassoPts = [];
+    let isDraggingRuler = false, rulerDragStartPx = null, rulerDragged = false, rulerPendingStart = null;
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      initMap();
+      await loadCorridorData();
+      renderCorridorUI();
+      fetchLiveSessions();
+      setInterval(() => { fetchLiveSessions(); refreshCorridorQuietly(); }, 25000);
+    });
+
+    function initMap() {
+      map = L.map('map', { zoomControl: false, attributionControl: false }).setView([14.4, 80.0], 7);
+      L.control.zoom({ position: 'bottomleft' }).addTo(map);
+
+      basemaps['esri_dark'] = L.layerGroup([
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16 }),
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16 })
+      ]);
+      basemaps['google_hybrid'] = L.tileLayer('https://{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', { maxZoom: 20, subdomains: ['mt0','mt1','mt2','mt3'] });
+      basemaps['google_sat'] = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', { maxZoom: 20, subdomains: ['mt0','mt1','mt2','mt3'] });
+      basemaps['google_roads'] = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, subdomains: ['mt0','mt1','mt2','mt3'] });
+
+      basemaps['esri_dark'].addTo(map);
+      updateTileFilter();
+      layers.drawLayer = L.layerGroup().addTo(map);
+      bindMapDrawEvents();
+    }
+
+    function updateTileFilter() {
+      const pane = map.getPane('tilePane');
+      if (!pane) return;
+      pane.classList.remove('muted-sat', 'muted-dark');
+      if (currentBasemap === 'google_hybrid' || currentBasemap === 'google_sat') pane.classList.add('muted-sat');
+      else if (currentBasemap === 'esri_dark') pane.classList.add('muted-dark');
+    }
+
+    function changeBasemap(type) {
+      if (basemaps[currentBasemap]) map.removeLayer(basemaps[currentBasemap]);
+      currentBasemap = type;
+      if (basemaps[type]) basemaps[type].addTo(map);
+      updateTileFilter();
+    }
+
+    async function loadCorridorData() { corridorData = await (await fetch('/api/corridor')).json(); }
+
+    async function refreshCorridorQuietly() {
+      try {
+        const newData = await (await fetch('/api/corridor')).json();
+        if (newData && newData.charging_stations) {
+          corridorData = newData;
+          updateHeaderLabels();
+          renderTempleMarker();
+          renderChargerMarkers();
+          renderGapZones();
+          renderRecommendationMarkers();
+          recomputeScoresLive();
+          renderBottomMilestoneRibbon();
+          recomputeStudioAnalytics();
+          renderChargersList(document.getElementById('charger-search').value || '', document.getElementById('station-type-filter').value || 'ALL');
+        }
+      } catch (e) {}
+    }
+
+    async function triggerManualSync() {
+      const t = document.getElementById('sync-text');
+      t.innerText = 'SYNC...';
+      try {
+        const d = await (await fetch('/api/sync')).json();
+        t.innerText = d.toll_sync && d.toll_sync.status === 'LIVE_REACHABLE' ? 'TIS OK' : 'SYNCED';
+      } catch (e) { t.innerText = 'ERR'; }
+      setTimeout(() => { t.innerText = '25s LIVE'; }, 2500);
+    }
+
+    function updateHeaderLabels() {
+      const cnt = (corridorData.charging_stations || []).length;
+      const recsCnt = (corridorData.recommended_sites || []).length;
+      document.getElementById('chip-stations-label').innerText = `Stations (${cnt})`;
+      document.getElementById('tab-stations-label').innerText = `Stations (${cnt})`;
+      const recLbl = document.getElementById('chip-recs-label');
+      if (recLbl) recLbl.innerText = `Targets (${recsCnt})`;
+      const recHd = document.getElementById('recs-heading');
+      if (recHd) recHd.innerText = recsCnt ? `LIVE TOP ${recsCnt} DEPLOYMENT TARGETS (>=30 KM VOID)` : 'LIVE DEPLOYMENT TARGETS (>=30 KM GATE)';
+      document.getElementById('legend-stations-count').innerText = cnt;
+      const rs = document.getElementById('route-charger-search');
+      if (rs) rs.placeholder = `Search ${cnt} chargers, CPO, city, KM...`;
+      const totalKm = (corridorData.corridor && corridorData.corridor.total_length_km) || 380.4;
+      document.getElementById('corridor-total-km-hdr').innerText = `${totalKm.toLocaleString()} km`;
+      document.getElementById('ribbon-km-span').innerText = `(0 km Chennai — Siruvapuri Temple — ${totalKm.toLocaleString()} km AP)`;
+    }
+
+    function renderCorridorUI() {
+      if (!corridorData) return;
+      updateHeaderLabels();
+      renderRoutePolyline();
+      renderGapZones();
+      renderScoreBinsLayer();
+      renderTollMarkers();
+      renderTempleMarker();
+      renderChargerMarkers();
+      renderRecommendationMarkers();
+      renderBottomMilestoneRibbon();
+      renderRecommendationsList();
+      recomputeScoresLive();
+      renderTollsTable();
+      renderChargersList();
+      renderSourcesList();
+      recomputeStudioAnalytics();
+
+      const p = new URLSearchParams(window.location.search);
+      const qLat = parseFloat(p.get('lat')), qLng = parseFloat(p.get('lng')), qZoom = parseInt(p.get('z'), 10);
+      if (!isNaN(qLat) && !isNaN(qLng)) map.setView([qLat, qLng], !isNaN(qZoom) ? qZoom : 12);
+      else if (layers.route) map.fitBounds(layers.route.getBounds(), { paddingTopLeft: [336, 70], paddingBottomRight: [406, 80] });
+      const qTab = p.get('tab'); if (qTab) openDrawerTab(qTab);
+    }
+
+    function renderRoutePolyline() {
+      const latlngs = corridorData.route_waypoints.map(wp => [wp.lat, wp.lng]);
+      L.polyline(latlngs, { color: '#38bdf8', weight: 6, opacity: 0.16 }).addTo(map);
+      layers.route = L.polyline(latlngs, { color: '#38bdf8', weight: 2.5, opacity: 0.85 }).addTo(map);
+    }
+
+    function renderGapZones() {
+      if (layers.gapZones) map.removeLayer(layers.gapZones);
+      layers.gapZones = L.layerGroup();
+      if (layerVisibility.gaps) layers.gapZones.addTo(map);
+      (corridorData.recommended_sites || []).forEach(rec => {
+        const minKm = rec.gap_start_km != null ? rec.gap_start_km : Math.max(18, rec.chainage_km - (rec.nearest_working_50kw_km || 30));
+        const maxKm = rec.gap_end_km != null ? rec.gap_end_km : Math.min(1458, rec.chainage_km + (rec.nearest_working_50kw_km || 30));
+        const col = rec.gap_distance_km >= 75 ? '#e05252' : '#e5a93b';
+        const coords = corridorData.route_waypoints.filter(wp => wp.km >= minKm && wp.km <= maxKm).map(wp => [wp.lat, wp.lng]);
+        if (coords.length > 1) {
+          L.polyline(coords, { color: col, weight: 4.5, opacity: 0.88, dashArray: '8,8' }).addTo(layers.gapZones)
+            .bindPopup(`<div style="font-size:10px;font-weight:600;color:${col};margin-bottom:3px;">${rec.gap_distance_km} KM WORKING DC VOID</div><div style="font-size:12.5px;font-weight:600;margin-bottom:4px;">${rec.title}</div><div style="font-size:11px;color:var(--text-secondary);">${rec.adjacent_chargers}</div>`);
+        }
+      });
+    }
+
+    function getScoreColor(sc) {
+      if (sc >= 72) return '#e05252';
+      if (sc >= 62) return '#e5a93b';
+      if (sc >= 50) return '#ca8a04';
+      return '#2dd4bf';
+    }
+
+    function getMinVoidGateKm() {
+      return parseFloat((document.getElementById('w-gate') && document.getElementById('w-gate').value) || 30);
+    }
+
+    function computeDynamicBinScores() {
+      const bins = corridorData.scored_corridor_bins || [];
+      const wt = parseFloat(document.getElementById('w-traffic').value || 30);
+      const wv = parseFloat(document.getElementById('w-void').value || 25);
+      const wf = parseFloat(document.getElementById('w-fault').value || 20);
+      const wn = parseFloat(document.getElementById('w-node').value || 15);
+      const wa = parseFloat(document.getElementById('w-anchor').value || 10);
+      const gate = getMinVoidGateKm();
+      const wSum = Math.max(1, wt + wv + wf + wn + wa);
+      bins.forEach(b => {
+        const s = b.subscores;
+        b.live_score = Math.round(((wt * s.traffic + wv * s.dc_void + wf * s.fault_deficit + wn * (s.node_proximity || 50) + wa * s.dwell_anchor) / wSum) * 100) / 100;
+        b.gate_ok = (b.nearest_working_50kw_km || 0) >= gate;
+      });
+      return bins;
+    }
+
+    function renderScoreBinsLayer() {
+      if (layers.scoreBins) map.removeLayer(layers.scoreBins);
+      layers.scoreBins = L.layerGroup();
+      if (layerVisibility.scoreBins) layers.scoreBins.addTo(map);
+      const gate = getMinVoidGateKm();
+      computeDynamicBinScores().forEach(b => {
+        const qual = !!b.gate_ok;
+        const col = qual ? getScoreColor(b.live_score) : '#475569';
+        const m = L.circleMarker([b.lat, b.lng], { radius: qual && b.live_score >= 65 ? 7 : 4, color: '#050608', weight: 1, fillColor: col, fillOpacity: qual ? 0.85 : 0.35 }).addTo(layers.scoreBins);
+        const s = b.subscores;
+        const gateNote = qual ? `<span style="color:var(--accent-emerald);">QUALIFIED (&gt;=${gate}km void)</span>` : `<span style="color:var(--text-tertiary);">EXCLUDED (working &gt;=50kW bay at ${b.nearest_working_50kw_km} km)</span>`;
+        m.bindPopup(`<div style="font-size:10px;font-weight:600;color:${col};">SCORE ${b.live_score} / 100</div><div style="font-size:12.5px;font-weight:600;margin:2px 0 4px;">NH 16 KM ${b.km}</div><div style="font-size:10px;margin-bottom:4px;">${gateNote}</div><table class="spec-tbl"><tr><td>Daily Traffic</td><td>${b.daily_cars.toLocaleString()} veh/d</td></tr><tr><td>Nearest Working &gt;=50kW</td><td>${b.nearest_working_50kw_km} km</td></tr><tr><td>Nearby Fault Rate</td><td>${b.nearby_fault_pct}%</td></tr><tr><td>Traffic / Void / Node</td><td>${s.traffic} / ${s.dc_void} / ${s.node_proximity || '-'}</td></tr></table>`);
+      });
+    }
+
+    function explainSegmentRank(b, rankIdx, totalBins) {
+      const s = b.subscores || {};
+      const drivers = [`<strong>${b.nearest_working_50kw_km} km DC Void</strong>`];
+      if (b.nearby_fault_pct >= 50) drivers.push(`<strong>${b.nearby_fault_pct}% Faulted</strong>`);
+      drivers.push(`<strong>${b.daily_cars.toLocaleString()} veh/d</strong> NH 16 traffic`);
+      if ((s.node_proximity || 0) >= 60) drivers.push(`<strong>Temple/Transit Confluence</strong>`);
+      return `<div class="reason-box"><div class="reason-head">CORRIDOR RANK #${rankIdx + 1} (${totalBins} QUALIFIED)</div><div>${drivers.join(' • ')}.</div></div>`;
+    }
+
+    function recomputeScoresLive() {
+      const ids = [['w-traffic','w-lbl-traffic'],['w-void','w-lbl-void'],['w-fault','w-lbl-fault'],['w-node','w-lbl-node'],['w-anchor','w-lbl-anchor']];
+      const vals = ids.map(([id]) => parseFloat(document.getElementById(id).value || 0));
+      const sum = Math.max(1, vals.reduce((a, b) => a + b, 0));
+      ids.forEach(([, l], idx) => document.getElementById(l).innerText = `${Math.round((vals[idx] / sum) * 100)}%`);
+      const gate = getMinVoidGateKm();
+      document.getElementById('w-lbl-gate').innerText = `${gate} km`;
+      renderScoreBinsLayer();
+      const allBins = corridorData.scored_corridor_bins || [];
+      const qualifiedBins = allBins.filter(b => b.gate_ok);
+      const sorted = [...qualifiedBins].sort((a, b) => b.live_score - a.live_score).slice(0, 6);
+      const el = document.getElementById('scored-top-list');
+      if (!sorted.length) {
+        el.innerHTML = `<div style="border:1px solid rgba(52,211,153,0.3);background:rgba(52,211,153,0.06);border-radius:5px;padding:10px;color:var(--accent-emerald);font-size:11.5px;font-weight:600;">Not good stretch to install chargers currently!!<div style="font-size:10px;color:var(--text-secondary);font-weight:400;margin-top:3px;">All corridor segments have a working &gt;=50 kW DC charger within ${gate} km.</div></div>`;
+      } else {
+        el.innerHTML = sorted.map((b, i) => `
+          <div class="list-row" onclick="map.flyTo([${b.lat},${b.lng}],12)" style="border-left:2px solid ${getScoreColor(b.live_score)};">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:11.5px;font-weight:600;">#${i+1} • NH 16 KM ${b.km}</div>
+                <div style="font-size:10px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;">${b.daily_cars.toLocaleString()} veh/d • ${b.nearest_working_50kw_km}km void • ${b.nearby_fault_pct}% flt</div>
+              </div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:${getScoreColor(b.live_score)};">${b.live_score}</div>
+            </div>
+            ${explainSegmentRank(b, i, qualifiedBins.length)}
+          </div>`).join('');
+      }
+      renderRecommendationsList();
+    }
+
+    function resetScoringWeights() {
+      document.getElementById('w-traffic').value = 30; document.getElementById('w-void').value = 25;
+      document.getElementById('w-fault').value = 20; document.getElementById('w-node').value = 15;
+      document.getElementById('w-anchor').value = 10; document.getElementById('w-gate').value = 30;
+      recomputeScoresLive();
+    }
+
+    function toggleScoreLayer() {
+      layerVisibility.scoreBins = !layerVisibility.scoreBins;
+      document.getElementById('chip-score-map').classList.toggle('active-teal', layerVisibility.scoreBins);
+      if (layerVisibility.scoreBins) map.addLayer(layers.scoreBins); else map.removeLayer(layers.scoreBins);
+    }
+
+    function renderTollMarkers() {
+      if (layers.tolls) map.removeLayer(layers.tolls);
+      layers.tolls = L.layerGroup();
+      if (layerVisibility.tolls) layers.tolls.addTo(map);
+      corridorData.toll_plazas.forEach(t => {
+        const m = L.circleMarker([t.lat, t.lng], { radius: 6, color: '#eceef2', weight: 1.5, fillColor: '#0284c7', fillOpacity: 0.95 }).addTo(layers.tolls);
+        markersMap['toll_' + t.id] = m;
+        m.bindTooltip(`${t.name} • ${t.daily_cars.toLocaleString()} cars/d`, { direction: 'top' });
+        m.bindPopup(`<div style="font-size:10px;color:var(--accent-cyan);font-weight:600;">NHAI TOLL • KM ${t.chainage_km}</div><div style="font-size:12.5px;font-weight:600;margin:2px 0 4px;">${t.name}</div><table class="spec-tbl"><tr><td>Daily Passenger Cars</td><td style="color:var(--accent-cyan);">${t.daily_cars.toLocaleString()}</td></tr><tr><td>Single Car Fee</td><td>₹${t.fee_inr}</td></tr><tr><td>Operator</td><td>${t.operator}</td></tr></table>`);
+      });
+    }
+
+    function pointInPolygon(lat, lng, poly) {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+        if (((yi > lng) !== (yj > lng)) && (lat < (xj - xi) * (lng - yi) / ((yj - yi) || 1e-12) + xi)) inside = !inside;
+      }
+      return inside;
+    }
+
+    function getRevBucket(rev) {
+      if (rev <= 0) return '₹0 (Faulted/Offline)';
+      if (rev < 1500) return '₹1 - ₹1,500';
+      if (rev < 4000) return '₹1,500 - ₹4,000';
+      return '₹4,000+';
+    }
+
+    function showEstRevenue() {
+      const cal = corridorData && corridorData.revenue_calibration;
+      return !cal || cal.show_est_revenue !== false;
+    }
+
+    function matchStationQuery(cs, q) {
+      if (!q) return true;
+      const hay = `${cs.name||''} ${cs.cpo||''} ${cs.address||''} ${cs.state||''} ${cs.speed_tier||''} km ${cs.chainage_km}`.toLowerCase();
+      return q.split(/\s+/).filter(Boolean).every(tok => hay.includes(tok));
+    }
+
+    function onRouteSearchInput(val) {
+      const q = (val || '').trim().toLowerCase();
+      document.getElementById('route-search-clear').style.display = (val && val.length > 0) ? 'inline-flex' : 'none';
+      const drop = document.getElementById('route-search-dropdown');
+      if (!corridorData || !corridorData.charging_stations || !q) { drop.classList.remove('open'); return; }
+      const matches = corridorData.charging_stations.filter(cs => matchStationQuery(cs, q));
+      if (!matches.length) {
+        drop.innerHTML = `<div style="padding:10px;font-size:11px;color:var(--text-tertiary);">No NH 16 chargers match "${val}"</div>`;
+        drop.classList.add('open'); return;
+      }
+      drop.innerHTML = matches.slice(0, 14).map(cs => {
+        const sid = cs.station_id || cs.id;
+        const stCol = cs.charging_sockets > 0 ? 'var(--accent-amber)' : cs.available_sockets > 0 ? 'var(--accent-emerald)' : 'var(--accent-coral)';
+        const obsBadge = (cs.obs_sessions_24h || 0) > 0 ? ` • ${cs.obs_sessions_24h} sess/24h` : '';
+        return `<div class="search-row" onclick="selectSearchStation('${sid.replace(/'/g, "\\'")}')">
+          <div style="min-width:0;">
+            <div style="font-size:11px;font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${cs.name}</div>
+            <div style="font-size:9.5px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;">KM ${cs.chainage_km} • ${cs.cpo} • ${cs.power_kw} kW${obsBadge}</div>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:${stCol};white-space:nowrap;">${cs.available_sockets + cs.charging_sockets}/${cs.total_sockets} ok</span>
+        </div>`;
+      }).join('') + `<div class="search-foot" onclick="applyRouteSearchToMap(document.getElementById('route-charger-search').value)">Filter map to all ${matches.length} matches ↵</div>`;
+      drop.classList.add('open');
+    }
+
+    function closeRouteSearchDrop() {
+      const d = document.getElementById('route-search-dropdown');
+      if (d) d.classList.remove('open');
+    }
+
+    function selectSearchStation(sid) {
+      closeRouteSearchDrop();
+      if (!layerVisibility.chargers) toggleLayer('chargers');
+      if (activeSearchFilter) { activeSearchFilter = ''; applyFilters(); }
+      const cs = (corridorData.charging_stations || []).find(s => (s.station_id || s.id) === sid);
+      const mk = markersMap['cs_' + sid];
+      if (cs) map.setView([cs.lat, cs.lng], 15, { animate: false });
+      if (mk) setTimeout(() => mk.openPopup(), 40);
+    }
+
+    function applyRouteSearchToMap(val) {
+      activeSearchFilter = (val || '').trim().toLowerCase();
+      closeRouteSearchDrop();
+      if (!layerVisibility.chargers) toggleLayer('chargers');
+      applyFilters();
+      const matched = getFilteredStations();
+      if (matched.length === 1) selectSearchStation(matched[0].station_id || matched[0].id);
+      else if (matched.length > 1) map.fitBounds(L.latLngBounds(matched.map(s => [s.lat, s.lng])), { paddingTopLeft: [336, 100], paddingBottomRight: [406, 90], maxZoom: 12 });
+    }
+
+    function clearRouteSearch() {
+      document.getElementById('route-charger-search').value = '';
+      document.getElementById('route-search-clear').style.display = 'none';
+      activeSearchFilter = '';
+      closeRouteSearchDrop();
+      applyFilters();
+    }
+
+    document.addEventListener('click', e => {
+      const wrap = document.getElementById('route-search-wrap');
+      if (wrap && !wrap.contains(e.target)) closeRouteSearchDrop();
+    });
+
+    function getFilteredStations() {
+      if (!corridorData || !corridorData.charging_stations) return [];
+      return corridorData.charging_stations.filter(cs => {
+        if (showDcFastOnly && !cs.has_dc_fast) return false;
+        if (activeSpeedFilter && cs.speed_tier !== activeSpeedFilter) return false;
+        if (activeCpoFilter && cs.cpo !== activeCpoFilter) return false;
+        if (activeRevFilter && getRevBucket(cs.est_rev_per_day_inr || 0) !== activeRevFilter) return false;
+        if (activeSearchFilter && !matchStationQuery(cs, activeSearchFilter)) return false;
+        if (spatialPolygon && !pointInPolygon(cs.lat, cs.lng, spatialPolygon)) return false;
+        return true;
+      });
+    }
+
+    async function loadStation24hHistory(sid) {
+      const box = document.getElementById('stn-24h-' + sid);
+      if (!box) return;
+      try {
+        const d = await (await fetch('/api/station_history/' + encodeURIComponent(sid))).json();
+        const logsHtml = (d.logs && d.logs.length)
+          ? d.logs.slice(0, 20).map(l => {
+              const tagCls = l.status === 'CHARGING' ? 'st-chg' : 'st-avl';
+              const tagTxt = l.status === 'CHARGING' ? 'LIVE NOW' : 'DONE';
+              const socTxt = (l.start_soc || l.stop_soc) ? ` • SOC ${l.start_soc||'?'}→${l.stop_soc||'?'}%` : '';
+              return `<div class="hist-row">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <strong style="color:var(--text-primary);">${l.port_label}</strong>
+                  <span class="st-tag ${tagCls}">${tagTxt}</span>
+                </div>
+                <div style="color:var(--text-secondary);font-family:'JetBrains Mono',monospace;margin-top:2px;">${l.start_display} → ${l.end_display} (${l.duration_minutes}m)</div>
+                <div style="display:flex;justify-content:space-between;color:var(--accent-emerald);font-family:'JetBrains Mono',monospace;margin-top:2px;">
+                  <span>${l.kwh} kWh${socTxt}</span><span>₹${Math.round(l.revenue_inr).toLocaleString()}</span>
+                </div>
+              </div>`;
+            }).join('')
+          : `<div style="font-size:10px;color:var(--text-tertiary);margin-top:4px;">0 sessions recorded in last 24h (tracked ${d.observed_hours}h / 24h).</div>`;
+        box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="font-size:10px;font-weight:700;color:var(--accent-teal);letter-spacing:0.3px;">LAST 24H HISTORY</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-secondary);">${d.sessions_24h} sess (${d.active_now} live • ${d.completed_24h} done)</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;font-family:'JetBrains Mono',monospace;font-size:9.5px;margin-bottom:4px;">
+            <div style="padding:3px 5px;background:rgba(255,255,255,0.03);border-radius:3px;"><div style="color:var(--text-tertiary);font-size:8.5px;">24H SESS</div><strong>${d.sessions_24h}</strong></div>
+            <div style="padding:3px 5px;background:rgba(255,255,255,0.03);border-radius:3px;"><div style="color:var(--text-tertiary);font-size:8.5px;">24H KWH</div><strong>${d.kwh_24h}</strong></div>
+            <div style="padding:3px 5px;background:rgba(255,255,255,0.03);border-radius:3px;"><div style="color:var(--text-tertiary);font-size:8.5px;">24H REAL ₹</div><strong style="color:var(--accent-emerald);">₹${Math.round(d.rev_24h_inr).toLocaleString()}</strong></div>
+          </div>
+          <div style="max-height:140px;overflow-y:auto;">${logsHtml}</div>`;
+        const mk = markersMap['cs_' + sid];
+        if (mk && mk.getPopup() && mk.isPopupOpen()) mk.getPopup().update();
+      } catch (e) {
+        box.innerHTML = `<div style="font-size:10px;color:var(--text-tertiary);">Unable to load 24h session logs.</div>`;
+      }
+    }
+
+    function renderChargerMarkers() {
+      if (layers.chargers) map.removeLayer(layers.chargers);
+      layers.chargers = L.layerGroup();
+      if (layerVisibility.chargers) layers.chargers.addTo(map);
+      const showEst = showEstRevenue();
+
+      getFilteredStations().forEach(cs => {
+        const sid = cs.station_id || cs.id;
+        const isChg = (cs.charging_sockets || 0) > 0;
+        const isAllFlt = (cs.total_sockets || 0) > 0 && (cs.available_sockets || 0) === 0 && !isChg && (cs.faulted_sockets || 0) > 0;
+        const kw = cs.power_kw || 7.4;
+
+        let fillCol = '#34d399';
+        if (isChg) fillCol = '#e5a93b';
+        else if (isAllFlt) fillCol = '#e05252';
+        else if (!cs.has_dc_fast) fillCol = '#555b66';
+        else if (kw >= 100) fillCol = '#2dd4bf';
+
+        const radius = isChg ? 7 : (kw >= 100 ? 6.5 : cs.has_dc_fast ? 5 : 3.5);
+        const m = L.circleMarker([cs.lat, cs.lng], {
+          radius, color: isChg ? '#eceef2' : '#050608', weight: isChg ? 1.5 : 1,
+          fillColor: fillCol, fillOpacity: isAllFlt ? 0.55 : 0.92
+        }).addTo(layers.chargers);
+        markersMap['cs_' + sid] = m;
+
+        const ttExtra = ` • ${cs.available_sockets+cs.charging_sockets}/${cs.total_sockets} ok • 24h: ${cs.obs_sessions_24h||0} sess (${cs.obs_kwh_24h||0} kWh)`;
+        m.bindTooltip(`<strong>${cs.name}</strong><br>${cs.cpo} • ${cs.speed_tier}${ttExtra}`, { direction: 'top' });
+
+        let gunsHtml = '';
+        (cs.connectors || []).forEach(g => {
+          let cls = 'st-avl', stTxt = 'AVAILABLE';
+          if (g.status === 'CHARGING') { cls = 'st-chg'; stTxt = `CHARGING (${g.active_dwell_display || 'Now'})`; }
+          else if (g.status === 'FAULTED') { cls = 'st-flt'; stTxt = 'FAULTED'; }
+          else if (g.status === 'STATIC') { cls = 'st-flt'; stTxt = 'STATIC'; }
+          const socLine = (g.current_soc > 0) ? `<div style="font-size:10px;color:var(--accent-cyan);margin-top:2px;font-family:'JetBrains Mono',monospace;">BMS SOC: ${g.start_soc || '?'}% → ${g.current_soc}%${g.time_remaining_str ? ' (' + g.time_remaining_str + ')' : ''}</div>` : '';
+          gunsHtml += `<div class="bay-row"><div class="bay-top"><span style="font-weight:600;">${g.label || g.port_id} (${g.power_kw}kW ${g.mode})</span><span class="st-tag ${cls}">${stTxt}</span></div>${socLine}<div style="font-size:10px;color:var(--text-secondary);margin-top:2px;">Tariff: ${g.tariff_display || '₹21/kWh'}</div></div>`;
+        });
+
+        const estRows = showEst
+          ? `<tr><td>Est. Model kWh / Day</td><td>${cs.est_kwh_per_day || 0} kWh</td></tr><tr><td>Est. Model Rev / Day</td><td style="color:var(--accent-emerald);">₹${Math.round(cs.est_rev_per_day_inr || 0).toLocaleString()}</td></tr><tr><td>Est. Model Rev / Gun</td><td>₹${Math.round(cs.est_rev_per_charger_inr || 0).toLocaleString()}</td></tr>`
+          : '';
+
+        const popNode = document.createElement('div');
+        popNode.style.cssText = 'max-height:375px;overflow-y:auto;';
+        popNode.innerHTML = `<div style="font-size:10px;color:var(--accent-teal);font-weight:600;">${cs.cpo.toUpperCase()} • KM ${cs.chainage_km}</div><div style="font-size:12.5px;font-weight:600;margin:2px 0;">${cs.name}</div><div style="font-size:10px;color:var(--text-tertiary);margin-bottom:4px;">${cs.address || cs.state}</div><table class="spec-tbl"><tr><td>Speed Tier</td><td>${cs.speed_tier}</td></tr><tr><td>Bays (Avl / Chg / Flt)</td><td>${cs.available_sockets} / ${cs.charging_sockets} / ${cs.faulted_sockets}</td></tr><tr><td>Max Power &amp; Price</td><td>${cs.power_kw} kW • ${cs.tariff_display || '₹21/kWh'}</td></tr><tr><td>NH 16 Daily Traffic</td><td style="color:var(--accent-cyan);">${(cs.nearest_daily_cars||0).toLocaleString()} veh/d</td></tr><tr><td>Live Draw Now</td><td>${cs.active_kw_load||0} kW</td></tr></table>${gunsHtml}<div class="hist-wrap" id="stn-24h-${sid}"><div style="font-size:10px;color:var(--accent-teal);font-family:'JetBrains Mono',monospace;">Loading last 24h session history...</div></div>`;
+        m.bindPopup(popNode, { autoPanPaddingTopLeft: [340, 130], autoPanPaddingBottomRight: [420, 95] });
+        m.on('popupopen', () => loadStation24hHistory(sid));
+      });
+    }
+
+    function focusSiruvapuriTemple() {
+      const t = corridorData && corridorData.temple_landmark;
+      if (!t) return;
+      map.flyTo([t.lat, t.lng], 13);
+      if (markersMap['temple_main']) setTimeout(() => markersMap['temple_main'].openPopup(), 250);
+    }
+
+    function renderTempleMarker() {
+      if (layers.temple) map.removeLayer(layers.temple);
+      layers.temple = L.layerGroup().addTo(map);
+      const t = corridorData && corridorData.temple_landmark;
+      const tr = corridorData && corridorData.temple_radar;
+      if (!t) return;
+      const icon = L.divIcon({
+        className: '',
+        html: `<div style="padding:3px 7px;border-radius:4px;background:#a78bfa;border:1.5px solid #050608;color:#050608;font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:700;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,0.6);">TEMPLE • SIRUVAPURI</div>`,
+        iconSize: [140, 22],
+        iconAnchor: [70, 11]
+      });
+      const m = L.marker([t.lat, t.lng], { icon }).addTo(layers.temple);
+      markersMap['temple_main'] = m;
+      const stnRows = ((tr && tr.nearby_stations) || []).slice(0, 5).map(ns =>
+        `<div style="display:flex;justify-content:space-between;font-size:10px;padding:3px 0;border-bottom:1px solid var(--border-hairline);"><span>${ns.name.slice(0,26)} (${ns.cpo})</span><span style="font-family:'JetBrains Mono',monospace;color:var(--accent-teal);">${ns.dist_to_temple_km}km • ${ns.available_sockets+ns.charging_sockets}/${ns.available_sockets+ns.charging_sockets+ns.faulted_sockets} ok</span></div>`
+      ).join('') || '<div style="font-size:10px;color:var(--text-tertiary);">No nearby stations indexed.</div>';
+      const hostRows = ((tr && tr.nearby_hosts) || []).slice(0, 3).map(h =>
+        `<div style="font-size:10px;color:var(--text-secondary);">• ${h.name} (${h.category}, ${h.dist_from_target_km}km)</div>`
+      ).join('');
+      m.bindPopup(`<div style="max-height:360px;overflow-y:auto;"><div style="font-size:10px;font-weight:700;color:#c4b5fd;">TEMPLE WAYPOINT • KM ${t.chainage_km}</div><div style="font-size:12.5px;font-weight:600;margin:2px 0;">${t.name}</div><div style="font-size:10px;color:var(--text-tertiary);margin-bottom:6px;">${t.address}</div><div style="font-size:10px;font-weight:700;color:var(--accent-teal);margin-bottom:3px;">NEAREST CHARGERS TO TEMPLE</div>${stnRows}<div style="font-size:10px;font-weight:700;color:var(--accent-amber);margin:6px 0 3px;">NEAREST HOST HOTELS / PUMPS</div>${hostRows}</div>`);
+    }
+
+    function recomputeStudioAnalytics() {
+      const stns = getFilteredStations();
+      const totalStns = stns.length;
+      const obsMeta = corridorData.actual_usage_24h || {};
+      const tr = corridorData.temple_radar || {};
+      let totalGuns = 0, workingGuns = 0, faultGuns = 0, chgGuns = 0, sumActiveKw = 0, sumObsKwh = 0, sumObsSess = 0;
+      const speedCounts = { '1: AC only (<=22kW)': 0, '2: DC 24-49kW': 0, '3: DC 50-99kW': 0, '4: DC 100kW+': 0 };
+      const cpoCounts = {};
+
+      stns.forEach(s => {
+        totalGuns += (s.total_sockets || 0);
+        workingGuns += (s.available_sockets || 0) + (s.charging_sockets || 0);
+        faultGuns += (s.faulted_sockets || 0);
+        chgGuns += (s.charging_sockets || 0);
+        sumActiveKw += (s.active_kw_load || 0);
+        sumObsKwh += (s.obs_kwh_24h || 0);
+        sumObsSess += (s.obs_sessions_24h || 0);
+        if (speedCounts[s.speed_tier] !== undefined) speedCounts[s.speed_tier]++;
+        cpoCounts[s.cpo] = (cpoCounts[s.cpo] || 0) + 1;
+      });
+
+      document.getElementById('kpi-live-kw').innerText = `${Math.round(sumActiveKw * 10) / 10} kW`;
+      document.getElementById('kpi-live-sub').innerText = `${chgGuns} active session${chgGuns === 1 ? '' : 's'} live across ${totalStns} sites`;
+      document.getElementById('kpi-actual-kwh').innerText = `${sumObsKwh.toFixed(1)} kWh`;
+      document.getElementById('kpi-actual-sub').innerText = `${sumObsSess} actual sessions • ${(obsMeta.observed_hours || 0).toFixed(1)}h tracked`;
+
+      if (tr && tr.temple) {
+        const dcTxt = tr.nearest_working_dc50_km != null ? `Nearest >=50kW DC: ${tr.nearest_working_dc50_km} km` : 'No working >=50kW DC within 15 km';
+        document.getElementById('kpi-temple-line').innerText = `${tr.within_5km_total || 0} hubs <=5km • ${dcTxt}`;
+      }
+
+      const tolls = corridorData.toll_plazas || [];
+      if (tolls.length) {
+        const avgCars = Math.round(tolls.reduce((a, t) => a + (t.daily_cars || 0), 0) / tolls.length);
+        const peak = tolls.reduce((b, t) => t.daily_cars > b.daily_cars ? t : b, tolls[0]);
+        document.getElementById('kpi-daily-traffic').innerText = `${avgCars.toLocaleString()} avg/d`;
+        document.getElementById('kpi-traffic-sub').innerText = `Peak: ${peak.name.split(' (')[0]} (${peak.daily_cars.toLocaleString()}/d)`;
+      }
+
+      document.getElementById('kpi-stns-count').innerText = totalStns.toLocaleString();
+      document.getElementById('kpi-guns-count').innerText = `${totalGuns} (${workingGuns}/${faultGuns})`;
+
+      const hasAny = !!(spatialPolygon || activeSpeedFilter || activeCpoFilter || showDcFastOnly || activeSearchFilter);
+      document.getElementById('scope-banner').classList.toggle('filtered', hasAny);
+      document.getElementById('scope-text').innerText = spatialPolygon ? `SELECTED AREA (${totalStns} STNS)` : activeSearchFilter ? `SEARCH "${activeSearchFilter.toUpperCase()}" (${totalStns})` : hasAny ? `FILTERED (${totalStns} STNS)` : `CHENNAI-AP NH16 (${totalStns} STNS)`;
+      document.getElementById('clear-scope-btn').style.display = hasAny ? 'inline-block' : 'none';
+
+      renderBars('chart-speed-bars', speedCounts, activeSpeedFilter, '#e5a93b', k => { activeSpeedFilter = (activeSpeedFilter === k) ? null : k; applyFilters(); });
+      renderBars('chart-cpo-bars', Object.fromEntries(Object.entries(cpoCounts).sort((a,b) => b[1]-a[1]).slice(0, 12)), activeCpoFilter, '#38bdf8', k => { activeCpoFilter = (activeCpoFilter === k) ? null : k; applyFilters(); });
+    }
+
+    function renderBars(elId, obj, activeKey, color, onClickFn) {
+      const container = document.getElementById(elId);
+      const entries = Object.entries(obj), maxVal = Math.max(1, ...entries.map(([,v]) => v));
+      container.innerHTML = '';
+      entries.forEach(([k, v]) => {
+        const div = document.createElement('div');
+        div.className = 'bar-item' + (activeKey === k ? ' selected' : '');
+        div.innerHTML = `<div class="bar-top"><span>${k}</span><strong>${v}</strong></div><div class="bar-bg"><div class="bar-fg" style="width:${Math.round(v/maxVal*100)}%;background:${color};"></div></div>`;
+        div.onclick = () => onClickFn(k);
+        container.appendChild(div);
+      });
+    }
+
+    function applyFilters() {
+      renderChargerMarkers();
+      recomputeStudioAnalytics();
+      renderChargersList(document.getElementById('charger-search').value || '', document.getElementById('station-type-filter').value || 'ALL');
+    }
+
+    function clearAllFilters() {
+      showDcFastOnly = false; activeSpeedFilter = null; activeCpoFilter = null; activeRevFilter = null; activeSearchFilter = '';
+      document.getElementById('route-charger-search').value = '';
+      document.getElementById('route-search-clear').style.display = 'none';
+      document.getElementById('chip-dc-only').classList.remove('active');
+      clearSpatialSelection();
+    }
+
+    function setDrawTool(tool) {
+      currentDrawTool = tool;
+      ['pan', 'rect', 'poly', 'ruler'].forEach(t => document.getElementById('tool-' + t).classList.toggle('active', t === tool));
+      const hint = document.getElementById('draw-hint-pill'), mWrap = document.getElementById('margin-slider-wrap'), mapEl = document.getElementById('map');
+      const finBtn = document.getElementById('finish-poly-btn');
+      isDraggingPoly = false; polyLassoMoved = false; isDraggingRuler = false; rulerDragged = false; rulerPendingStart = null;
+      if (tool === 'pan') {
+        mapEl.classList.remove('draw-cursor');
+        map.dragging.enable(); map.doubleClickZoom.enable(); map.boxZoom.enable();
+        hint.style.display = 'none'; finBtn.style.display = 'none';
+        mWrap.classList.toggle('visible', rulerPoints.length === 2);
+      } else {
+        mapEl.classList.add('draw-cursor');
+        map.dragging.disable(); map.doubleClickZoom.disable(); map.boxZoom.disable();
+        finBtn.style.display = (tool === 'poly' && polyPoints.length >= 3) ? 'inline-block' : 'none';
+        if (tool === 'rect') {
+          hint.innerText = 'Drag box across map/markers; drag inside afterwards to pan selection.';
+          mWrap.classList.toggle('visible', rulerPoints.length === 2);
+        } else if (tool === 'poly') {
+          polyPoints = [];
+          hint.innerText = 'Drag freehand polygon OR click points on map/markers (click Finish or double-click).';
+          mWrap.classList.remove('visible');
+        } else if (tool === 'ruler') {
+          rulerPoints = []; rulerLabels = [null, null];
+          hint.innerText = 'Drag A→B (or click A then B) across highway/markers to map stretch margin.';
+          mWrap.classList.add('visible');
+        }
+        hint.style.display = 'block';
+      }
+    }
+
+    function updateMarginValue(val) {
+      rulerMarginKm = parseFloat(val);
+      document.getElementById('stretch-margin-label').innerText = `${rulerMarginKm} km`;
+      if (rulerPoints.length === 2) computeStretchAnalysis(rulerPoints[0], rulerPoints[1], rulerLabels[0], rulerLabels[1]);
+    }
+
+    function clearSpatialSelection() {
+      spatialPolygon = null; rulerPoints = []; rulerLabels = [null, null]; polyPoints = [];
+      isDrawingRect = false; isMovingRect = false; isDraggingPoly = false; isDraggingRuler = false;
+      if (layers.drawLayer) layers.drawLayer.clearLayers();
+      document.getElementById('clear-draw-btn').style.display = 'none';
+      document.getElementById('finish-poly-btn').style.display = 'none';
+      document.getElementById('margin-slider-wrap').classList.remove('visible');
+      setDrawTool('pan');
+      applyFilters();
+    }
+
+    function snapPointToMarkerIfNear(latlng, maxPx = 22) {
+      if (!corridorData || !map) return { latlng: [latlng.lat, latlng.lng], snappedLabel: null };
+      const clickPt = map.latLngToContainerPoint(latlng);
+      let bestDist = maxPx, bestLatLng = [latlng.lat, latlng.lng], bestLabel = null;
+      const checkCandidate = (lat, lng, label) => {
+        const pt = map.latLngToContainerPoint([lat, lng]);
+        const d = Math.hypot(pt.x - clickPt.x, pt.y - clickPt.y);
+        if (d < bestDist) { bestDist = d; bestLatLng = [lat, lng]; bestLabel = label; }
+      };
+      if (layerVisibility.recs) (corridorData.recommended_sites || []).forEach(r => checkCandidate(r.lat, r.lng, `T${r.rank} (KM ${r.chainage_km})`));
+      if (layerVisibility.tolls) (corridorData.toll_plazas || []).forEach(t => checkCandidate(t.lat, t.lng, `${t.name} Toll (KM ${t.chainage_km})`));
+      if (layerVisibility.chargers) getFilteredStations().forEach(s => checkCandidate(s.lat, s.lng, `${s.name} (KM ${s.chainage_km})`));
+      return { latlng: bestLatLng, snappedLabel: bestLabel };
+    }
+
+    function drawRulerPreview(ptA, ptB) {
+      if (!layers.drawLayer) return;
+      layers.drawLayer.clearLayers();
+      const previewPoly = buildCorridorMarginPolygon(ptA, ptB, rulerMarginKm);
+      L.polygon(previewPoly, { color: '#2dd4bf', weight: 1, dashArray: '4,4', fillColor: '#2dd4bf', fillOpacity: 0.1 }).addTo(layers.drawLayer);
+      L.polyline([ptA, ptB], { color: '#2dd4bf', dashArray: '5,5', weight: 2.5 }).addTo(layers.drawLayer);
+      L.circleMarker(ptA, { radius: 6, color: '#eceef2', weight: 1.5, fillColor: '#34d399', fillOpacity: 1 }).addTo(layers.drawLayer);
+      L.circleMarker(ptB, { radius: 5, color: '#eceef2', weight: 1.5, fillColor: '#e5a93b', fillOpacity: 1 }).addTo(layers.drawLayer);
+    }
+
+    function drawPolyPreview(pts) {
+      layers.drawLayer.clearLayers();
+      if (pts.length >= 2) L.polygon(pts, { color: '#2dd4bf', weight: 1.5, fillColor: '#2dd4bf', fillOpacity: 0.14 }).addTo(layers.drawLayer);
+      pts.forEach((p, idx) => L.circleMarker(p, { radius: idx === 0 ? 6 : 4, color: '#eceef2', fillColor: idx === 0 ? '#34d399' : '#2dd4bf', fillOpacity: 1 }).addTo(layers.drawLayer));
+    }
+
+    function finishPolyDraw() {
+      if (polyPoints.length < 3) return;
+      spatialPolygon = [...polyPoints];
+      drawPolyPreview(spatialPolygon);
+      document.getElementById('clear-draw-btn').style.display = 'inline-block';
+      document.getElementById('finish-poly-btn').style.display = 'none';
+      setDrawTool('pan');
+      applyFilters();
+      renderStretchReport(getFilteredStations(), null, null, null, null, null, null, null, null);
+    }
+
+    function bindMapDrawEvents() {
+      map.on('mousedown', e => {
+        if (e.originalEvent && e.originalEvent.button !== 0) return;
+        if (currentDrawTool === 'rect') {
+          if (activeRect && activeRect.getBounds().contains(e.latlng)) { isMovingRect = true; rectMoveStart = e.latlng; }
+          else {
+            isDrawingRect = true; rectStart = e.latlng; layers.drawLayer.clearLayers();
+            activeRect = L.rectangle([rectStart, rectStart], { color: '#2dd4bf', weight: 1.5, fillOpacity: 0.12 }).addTo(layers.drawLayer);
+          }
+        } else if (currentDrawTool === 'poly') {
+          const snap = snapPointToMarkerIfNear(e.latlng);
+          isDraggingPoly = true; polyDragStartPx = e.containerPoint; polyLassoMoved = false;
+          polyLassoPts = [snap.latlng];
+        } else if (currentDrawTool === 'ruler') {
+          const snap = snapPointToMarkerIfNear(e.latlng);
+          isDraggingRuler = true; rulerDragStartPx = e.containerPoint; rulerDragged = false;
+          rulerPendingStart = (rulerPoints.length === 1)
+            ? { pt: rulerPoints[0], label: rulerLabels[0] }
+            : { pt: snap.latlng, label: snap.snappedLabel };
+        }
+      });
+
+      map.on('mousemove', e => {
+        if (isDrawingRect && activeRect) {
+          activeRect.setBounds([rectStart, e.latlng]);
+        } else if (isMovingRect && activeRect && rectMoveStart) {
+          const dLat = e.latlng.lat - rectMoveStart.lat, dLng = e.latlng.lng - rectMoveStart.lng, b = activeRect.getBounds();
+          activeRect.setBounds([[b.getSouth()+dLat, b.getWest()+dLng],[b.getNorth()+dLat, b.getEast()+dLng]]);
+          rectMoveStart = e.latlng; applyRectPolygon(activeRect.getBounds());
+        } else if (currentDrawTool === 'poly' && isDraggingPoly && polyDragStartPx) {
+          const movedFromStart = e.containerPoint.distanceTo(polyDragStartPx);
+          if (movedFromStart > 12) polyLassoMoved = true;
+          if (polyLassoMoved) {
+            const lastPt = polyLassoPts[polyLassoPts.length - 1];
+            const lastPx = map.latLngToContainerPoint(lastPt);
+            if (e.containerPoint.distanceTo(lastPx) >= 10) {
+              polyLassoPts.push([e.latlng.lat, e.latlng.lng]);
+              drawPolyPreview(polyLassoPts);
+            }
+          }
+        } else if (currentDrawTool === 'ruler') {
+          const snap = snapPointToMarkerIfNear(e.latlng);
+          if (isDraggingRuler && rulerDragStartPx && rulerPendingStart) {
+            if (e.containerPoint.distanceTo(rulerDragStartPx) > 10) rulerDragged = true;
+            if (rulerDragged) drawRulerPreview(rulerPendingStart.pt, snap.latlng);
+          } else if (!isDraggingRuler && rulerPoints.length === 1) {
+            drawRulerPreview(rulerPoints[0], snap.latlng);
+          }
+        }
+      });
+
+      map.on('mouseup', e => {
+        if (currentDrawTool === 'rect') {
+          if (isDrawingRect && activeRect) {
+            isDrawingRect = false; applyRectPolygon(activeRect.getBounds());
+            document.getElementById('clear-draw-btn').style.display = 'inline-block';
+            document.getElementById('draw-hint-pill').innerText = 'Drag inside box to pan across highway / cities.';
+          } else if (isMovingRect) isMovingRect = false;
+        } else if (currentDrawTool === 'poly' && isDraggingPoly) {
+          isDraggingPoly = false;
+          if (polyLassoMoved && polyLassoPts.length >= 3) {
+            polyPoints = polyLassoPts;
+            finishPolyDraw();
+          } else {
+            const snap = snapPointToMarkerIfNear(e.latlng);
+            if (polyPoints.length >= 3) {
+              const p0Px = map.latLngToContainerPoint(polyPoints[0]);
+              if (e.containerPoint.distanceTo(p0Px) <= 16) { finishPolyDraw(); return; }
+            }
+            polyPoints.push(snap.latlng);
+            drawPolyPreview(polyPoints);
+            document.getElementById('clear-draw-btn').style.display = 'inline-block';
+            document.getElementById('finish-poly-btn').style.display = polyPoints.length >= 3 ? 'inline-block' : 'none';
+            if (snap.snappedLabel) document.getElementById('draw-hint-pill').innerText = `Vertex locked: ${snap.snappedLabel} (${polyPoints.length} pts)`;
+          }
+        } else if (currentDrawTool === 'ruler' && isDraggingRuler) {
+          isDraggingRuler = false;
+          const snap = snapPointToMarkerIfNear(e.latlng);
+          if (rulerDragged && rulerPendingStart) {
+            rulerPoints = [rulerPendingStart.pt, snap.latlng];
+            rulerLabels = [rulerPendingStart.label, snap.snappedLabel];
+            computeStretchAnalysis(rulerPoints[0], rulerPoints[1], rulerLabels[0], rulerLabels[1]);
+            document.getElementById('clear-draw-btn').style.display = 'inline-block';
+            document.getElementById('margin-slider-wrap').classList.add('visible');
+            setDrawTool('pan');
+          } else if (rulerPoints.length === 1) {
+            rulerPoints = [rulerPoints[0], snap.latlng];
+            rulerLabels = [rulerLabels[0], snap.snappedLabel];
+            computeStretchAnalysis(rulerPoints[0], rulerPoints[1], rulerLabels[0], rulerLabels[1]);
+            document.getElementById('clear-draw-btn').style.display = 'inline-block';
+            document.getElementById('margin-slider-wrap').classList.add('visible');
+            setDrawTool('pan');
+          } else {
+            rulerPoints = [snap.latlng];
+            rulerLabels = [snap.snappedLabel];
+            layers.drawLayer.clearLayers();
+            L.circleMarker(rulerPoints[0], { radius: 6, color: '#eceef2', weight: 1.5, fillColor: '#34d399', fillOpacity: 1 }).addTo(layers.drawLayer);
+            document.getElementById('clear-draw-btn').style.display = 'inline-block';
+            document.getElementById('draw-hint-pill').innerText = (snap.snappedLabel ? `Point A (${snap.snappedLabel}) — ` : 'Point A set — ') + 'Click or drag Point B on map/marker.';
+          }
+          rulerPendingStart = null; rulerDragged = false;
+        }
+      });
+
+      map.on('dblclick', e => {
+        if (currentDrawTool === 'poly' && polyPoints.length >= 3) {
+          L.DomEvent.stopPropagation(e);
+          finishPolyDraw();
+        }
+      });
+    }
+
+    function applyRectPolygon(b) {
+      spatialPolygon = [[b.getSouth(), b.getWest()],[b.getNorth(), b.getWest()],[b.getNorth(), b.getEast()],[b.getSouth(), b.getEast()]];
+      applyFilters();
+    }
+
+    function buildCorridorMarginPolygon(p1, p2, marginKm) {
+      const avgLat = (p1[0] + p2[0]) / 2.0 * Math.PI / 180.0;
+      const kx = 111.32 * Math.cos(avgLat), ky = 110.57;
+      const x1 = p1[1]*kx, y1 = p1[0]*ky, x2 = p2[1]*kx, y2 = p2[0]*ky;
+      const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 0.001;
+      const nx = (-dy / len) * marginKm, ny = (dx / len) * marginKm, ux = (dx / len) * (marginKm * 0.5), uy = (dy / len) * (marginKm * 0.5);
+      return [[x1-ux+nx, y1-uy+ny],[x2+ux+nx, y2+uy+ny],[x2+ux-nx, y2+uy-ny],[x1-ux-nx, y1-uy-ny]].map(([x,y]) => [y/ky, x/kx]);
+    }
+
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      const R = 6371, p1 = lat1*Math.PI/180, p2 = lat2*Math.PI/180, dp = (lat2-lat1)*Math.PI/180, dl = (lng2-lng1)*Math.PI/180;
+      const a = Math.sin(dp/2)**2 + Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function nearestHighwayWp(pt) {
+      let bestD = 99999, bestWp = corridorData.route_waypoints[0];
+      corridorData.route_waypoints.forEach(wp => { const d = haversineKm(pt[0], pt[1], wp.lat, wp.lng); if (d < bestD) { bestD = d; bestWp = wp; } });
+      return { dist: bestD, wp: bestWp };
+    }
+
+    function computeStretchAnalysis(p1, p2, lblA = null, lblB = null) {
+      layers.drawLayer.clearLayers();
+      spatialPolygon = buildCorridorMarginPolygon(p1, p2, rulerMarginKm);
+      L.polygon(spatialPolygon, { color: '#2dd4bf', weight: 1.5, fillColor: '#2dd4bf', fillOpacity: 0.12 }).addTo(layers.drawLayer);
+      L.polyline([p1, p2], { color: '#2dd4bf', weight: 2.5 }).addTo(layers.drawLayer);
+      const mA = L.circleMarker(p1, { radius: 5, color: '#eceef2', fillColor: '#34d399', fillOpacity: 1 }).addTo(layers.drawLayer);
+      const mB = L.circleMarker(p2, { radius: 5, color: '#eceef2', fillColor: '#e5a93b', fillOpacity: 1 }).addTo(layers.drawLayer);
+      if (lblA) mA.bindTooltip(`Start: ${lblA}`, { direction: 'top' });
+      if (lblB) mB.bindTooltip(`End: ${lblB}`, { direction: 'top' });
+      applyFilters();
+
+      const wA = nearestHighwayWp(p1), wB = nearestHighwayWp(p2);
+      const kmStart = Math.min(wA.wp.km, wB.wp.km), kmEnd = Math.max(wA.wp.km, wB.wp.km);
+      const roadKm = Math.round((kmEnd - kmStart) * 10) / 10;
+      const straightKm = Math.round(haversineKm(p1[0], p1[1], p2[0], p2[1]) * 10) / 10;
+      const inStretch = getFilteredStations();
+      const workingDC = inStretch.filter(s => s.connectors && s.connectors.some(c => !c.is_ac && c.power_kw >= 50 && (c.status === 'AVAILABLE' || c.status === 'CHARGING'))).sort((a,b) => a.chainage_km - b.chainage_km);
+      const midKms = workingDC.map(s => s.chainage_km).filter(k => k >= kmStart && k <= kmEnd);
+      const spanPts = [kmStart, ...midKms, kmEnd];
+      let maxDcGap = 0;
+      for (let i = 0; i < spanPts.length - 1; i++) maxDcGap = Math.max(maxDcGap, spanPts[i+1] - spanPts[i]);
+      const bins = (corridorData.scored_corridor_bins || [])
+        .filter(b => b.km >= kmStart && b.km <= kmEnd && (b.nearest_working_50kw_km || 0) >= getMinVoidGateKm())
+        .sort((a,b) => (b.live_score||b.total_score) - (a.live_score||a.total_score));
+      renderStretchReport(inStretch, roadKm, straightKm, kmStart, kmEnd, Math.round(maxDcGap * 10) / 10, bins[0], lblA, lblB);
+    }
+
+    function buildHostPremisesHtml(hosts) {
+      if (!hosts || !hosts.length) return `<div style="font-size:10px;color:var(--text-tertiary);margin-top:4px;">No highway hotel/dhaba premises indexed within 15 km.</div>`;
+      return `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border-hairline);">
+        <div style="font-size:9.5px;font-weight:700;color:var(--accent-teal);letter-spacing:0.3px;margin-bottom:4px;">NEAREST PARTNER PREMISES (INSTALL AT HOTEL / DHABA / PUMP)</div>
+        ${hosts.slice(0, 4).map(h => `
+          <div onclick="event.stopPropagation();map.flyTo([${h.lat},${h.lng}],15);" style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 6px;margin-bottom:3px;border-radius:4px;background:rgba(45,212,191,0.06);border:1px solid rgba(45,212,191,0.18);cursor:pointer;">
+            <div style="min-width:0;">
+              <div style="font-size:10.5px;font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${h.name}</div>
+              <div style="font-size:9px;color:var(--text-secondary);">${h.category} • KM ${h.chainage_km} (${h.dist_to_nh19_km} km off NH 16)</div>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--accent-teal);white-space:nowrap;">${h.dist_from_target_km} km</span>
+          </div>`).join('')}
+      </div>`;
+    }
+
+    async function loadStretchHostVenues(km) {
+      const el = document.getElementById('stretch-host-venues');
+      if (!el) return;
+      try {
+        const res = await (await fetch(`/api/host_venues?km=${km}&radius=15`)).json();
+        el.innerHTML = buildHostPremisesHtml(res.venues || []);
+      } catch (e) {}
+    }
+
+    function renderStretchReport(stns, roadKm, straightKm, kmA, kmB, maxDcGap, bestBin, lblA = null, lblB = null) {
+      openDrawerTab('stretch');
+      const totG = stns.reduce((a,s) => a + (s.total_sockets||0), 0);
+      const wrkG = stns.reduce((a,s) => a + (s.available_sockets||0) + (s.charging_sockets||0), 0);
+      const fltG = stns.reduce((a,s) => a + (s.faulted_sockets||0), 0);
+      const fltPct = totG ? Math.round(fltG / totG * 100) : 0;
+      const sumKwh = Math.round(stns.reduce((a,s) => a + (s.obs_kwh_24h||0), 0) * 10) / 10;
+      const sumSess = stns.reduce((a,s) => a + (s.obs_sessions_24h||0), 0);
+      const liveKw = Math.round(stns.reduce((a,s) => a + (s.active_kw_load||0), 0) * 10) / 10;
+
+      const endpointsRow = (lblA || lblB)
+        ? `<div style="font-size:10px;color:var(--accent-teal);font-family:'JetBrains Mono',monospace;margin-bottom:7px;padding:5px 8px;border:1px solid rgba(45,212,191,0.28);border-radius:4px;background:rgba(45,212,191,0.06);">Anchored Markers: ${lblA || 'Highway Pt A'} → ${lblB || 'Highway Pt B'}</div>`
+        : '';
+
+      const distBlock = roadKm !== null ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:9px;">
+        <div class="metric-sm"><div class="metric-label">NH 16 Road Distance</div><div class="metric-sm-val" style="color:var(--accent-teal);">${roadKm} km</div><div class="metric-sub">KM ${Math.round(kmA)} → ${Math.round(kmB)} (Air ${straightKm}km)</div></div>
+        <div class="metric-sm"><div class="metric-label">Max &gt;=50kW DC Void</div><div class="metric-sm-val" style="color:var(--accent-coral);">${maxDcGap} km</div><div class="metric-sub">Margin ±${rulerMarginKm} km</div></div>
+      </div>` : '';
+
+      const bestBlock = bestBin ? `<div class="list-row" onclick="map.flyTo([${bestBin.lat},${bestBin.lng}],13)" style="border-left:2px solid var(--accent-amber);margin-bottom:9px;">
+        <div style="font-size:10px;font-weight:600;color:var(--accent-amber);">OPTIMAL SITE IN STRETCH (&gt;=30 KM VOID)</div>
+        <div style="font-size:12.5px;font-weight:600;margin:2px 0;">NH 16 KM ${bestBin.km} — Score ${bestBin.live_score || bestBin.total_score} / 100</div>
+        <div style="font-size:10.5px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;">${bestBin.daily_cars.toLocaleString()} cars/d • ${bestBin.nearest_working_50kw_km}km DC void • ${bestBin.nearby_fault_pct}% flt</div>
+        <div id="stretch-host-venues" style="margin-top:4px;font-size:10px;color:var(--text-tertiary);">Finding nearest hotels/dhabas...</div>
+      </div>` : `<div style="border:1px solid rgba(52,211,153,0.3);background:rgba(52,211,153,0.06);border-radius:5px;padding:9px 10px;margin-bottom:9px;color:var(--accent-emerald);font-size:11.5px;font-weight:600;">Not good stretch to install chargers currently!!<div style="font-size:10px;color:var(--text-secondary);font-weight:400;margin-top:2px;">A working &gt;=50 kW DC hub already exists within 30 km across this stretch.</div></div>`;
+
+      document.getElementById('stretch-report-body').innerHTML = `${endpointsRow}${distBlock}${bestBlock}
+        <div class="metric-block" style="margin-bottom:10px;">
+          <table class="spec-tbl" style="margin:0;">
+            <tr><td>Stations Inside Selection</td><td>${stns.length}</td></tr>
+            <tr><td>Guns (Working / Faulted)</td><td>${totG} (${wrkG} ok / ${fltG} flt • ${fltPct}% down)</td></tr>
+            <tr><td>Live Power Draw Now</td><td style="color:var(--accent-amber);">${liveKw} kW</td></tr>
+            <tr><td>Actual 24h Usage</td><td style="color:var(--accent-emerald);">${sumSess} sess (${sumKwh} kWh)</td></tr>
+          </table>
+        </div>
+        <div style="font-size:10.5px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;">STATIONS IN SELECTION (${stns.length})</div>
+        ${stns.slice(0, 35).map(s => `<div class="list-row" onclick="map.flyTo([${s.lat},${s.lng}],14)" style="display:flex;justify-content:space-between;font-size:11px;padding:6px 8px;"><span><strong>KM ${s.chainage_km}</strong> • ${s.name.slice(0,26)} (${s.cpo})</span><span style="font-family:'JetBrains Mono',monospace;color:var(--accent-emerald);">${s.obs_sessions_24h||0} sess • ${(s.obs_kwh_24h||0)} kWh</span></div>`).join('')}`;
+      if (bestBin) loadStretchHostVenues(bestBin.km);
+    }
+
+    function getNearestBinForTarget(km) {
+      const bins = corridorData.scored_corridor_bins || [];
+      if (!bins.length) return null;
+      return bins.reduce((best, b) => Math.abs(b.km - km) < Math.abs(best.km - km) ? b : best, bins[0]);
+    }
+
+    function buildTargetReasonHtml(rec) {
+      const bin = getNearestBinForTarget(rec.chainage_km);
+      const binScore = rec.score != null ? rec.score : (bin ? (bin.live_score || bin.total_score) : null);
+      const allRanked = [...(corridorData.scored_corridor_bins || [])].filter(b => b.qualified !== false).sort((a,b) => (b.live_score||b.total_score) - (a.live_score||a.total_score));
+      const corRank = bin ? (allRanked.findIndex(x => x.km === bin.km) + 1) : null;
+      return `<div class="reason-box">
+        <div class="reason-head" style="color:var(--accent-amber);">WHY PRIORITY #${rec.rank} (LIVE 30KM-GATED RANK)${binScore ? ` • SCORE ${binScore}/100` : ''}${corRank > 0 ? ` (#${corRank} SEGMENT)` : ''}</div>
+        <div class="reason-pt"><strong>1. Fast-DC Vacuum:</strong> ${rec.adjacent_chargers}</div>
+        <div class="reason-pt"><strong>2. Highway Traffic:</strong> ${rec.daily_highway_cars.toLocaleString()} daily vehicles on NH 16.</div>
+        <div class="reason-pt"><strong>3. Why Best Spot:</strong> ${rec.why_install_here}</div>
+        <div class="reason-tags">
+          <span class="reason-pill" style="color:var(--accent-cyan);border-color:rgba(56,189,248,0.3);">${rec.daily_highway_cars.toLocaleString()} veh/day</span>
+          <span class="reason-pill">${rec.recommended_hardware}</span>
+        </div>
+        ${buildHostPremisesHtml(rec.host_premises)}
+      </div>`;
+    }
+
+    function renderRecommendationMarkers() {
+      if (layers.recs) map.removeLayer(layers.recs);
+      layers.recs = L.layerGroup();
+      if (layerVisibility.recs) layers.recs.addTo(map);
+      (corridorData.recommended_sites || []).forEach(rec => {
+        const icon = L.divIcon({ className: '', html: `<div style="width:22px;height:22px;border-radius:4px;background:#e5a93b;border:1.5px solid #050608;color:#050608;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;">T${rec.rank}</div>`, iconSize: [22, 22], iconAnchor: [11, 11] });
+        const m = L.marker([rec.lat, rec.lng], { icon }).addTo(layers.recs);
+        markersMap['rec_' + rec.rank] = m;
+        m.bindPopup(`<div style="max-height:360px;overflow-y:auto;"><div style="font-size:10px;font-weight:700;color:var(--accent-amber);">PRIORITY TARGET #${rec.rank} • ${rec.gap_severity}</div><div style="font-size:12.5px;font-weight:600;margin:2px 0 4px;">${rec.title}</div><table class="spec-tbl"><tr><td>Working DC Void</td><td style="color:var(--accent-coral);">${rec.gap_distance_km} km</td></tr><tr><td>Nearest Working Hub</td><td>${rec.nearest_working_50kw_km || '-'} km</td></tr><tr><td>Daily Traffic</td><td style="color:var(--accent-cyan);">${rec.daily_highway_cars.toLocaleString()} veh/d</td></tr></table>${buildTargetReasonHtml(rec)}</div>`);
+      });
+    }
+
+    function renderRecommendationsList() {
+      const recs = corridorData.recommended_sites || [];
+      const el = document.getElementById('recs-list');
+      if (!recs.length) {
+        el.innerHTML = `<div style="border:1px solid rgba(52,211,153,0.3);background:rgba(52,211,153,0.06);border-radius:5px;padding:12px;color:var(--accent-emerald);font-size:12px;font-weight:600;">Not good stretch to install chargers currently!!<div style="font-size:10.5px;color:var(--text-secondary);font-weight:400;margin-top:4px;">No highway stretch currently lacks a working &gt;=50 kW DC hub for 30+ km.</div></div>`;
+        return;
+      }
+      el.innerHTML = recs.map(rec => `
+        <div class="list-row" onclick="map.flyTo([${rec.lat},${rec.lng}],12);if(markersMap['rec_${rec.rank}'])markersMap['rec_${rec.rank}'].openPopup();" style="border-left:2px solid var(--accent-amber);">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:11.5px;">${rec.title}</strong><span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--accent-amber);font-weight:700;white-space:nowrap;margin-left:6px;">RANK #${rec.rank}</span></div>
+          <div style="font-size:10px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;margin:3px 0;">${rec.gap_distance_km} km void • ${rec.daily_highway_cars.toLocaleString()} cars/d • ${rec.location_desc}</div>
+          ${buildTargetReasonHtml(rec)}
+        </div>`).join('');
+    }
+
+    function renderBottomMilestoneRibbon() {
+      const container = document.getElementById('ribbon-nodes-container');
+      container.innerHTML = '';
+      const totalKm = (corridorData.corridor && corridorData.corridor.total_length_km) || 380.4;
+      const milestones = [
+        { km: 0, label: 'Chennai', type: 'toll', id: 'T01' },
+        { km: 37.2, label: 'Siruvapuri Temple', type: 'rec', rank: 'temple' },
+        { km: 93.3, label: 'Sullurpeta', type: 'toll', id: 'T02' },
+        { km: 164.4, label: 'Nellore', type: 'toll', id: 'T04' },
+        { km: 231.2, label: 'Kavali', type: 'toll', id: 'T05' },
+        { km: 309.4, label: 'Ongole', type: 'toll', id: 'T06' },
+        { km: 380.4, label: 'Andhra Pradesh', type: 'toll', id: 'T06' }
+      ];
+      (corridorData.recommended_sites || []).forEach(r => {
+        milestones.push({ km: r.chainage_km, label: `KM ${Math.round(r.chainage_km)} [T${r.rank}]`, type: 'rec', rank: r.rank });
+      });
+      milestones.forEach(m => {
+        const node = document.createElement('div');
+        node.className = `track-node ${m.type}`;
+        node.style.left = `${(m.km / totalKm) * 96 + 2}%`;
+        node.innerHTML = `<div class="track-pin"></div><div class="track-lbl">${m.label}</div>`;
+        node.onclick = () => {
+          jumpToKm(m.km);
+          const mk = markersMap[m.rank === 'temple' ? 'temple_main' : (m.type === 'rec' ? 'rec_' + m.rank : 'toll_' + m.id)];
+          if (mk) mk.openPopup();
+        };
+        container.appendChild(node);
+      });
+    }
+
+    async function fetchLiveSessions() {
+      try {
+        const data = await (await fetch('/api/live_sessions')).json();
+        document.getElementById('live-count-badge').innerText = data.count || 0;
+        const meta = document.getElementById('live-status-meta');
+        if (meta && data.display_time) meta.innerText = `${data.display_time} • ${data.poll_cadence_seconds || 25}s poll`;
+        const el = document.getElementById('live-sessions-stream');
+        if (!data.sessions || !data.sessions.length) { el.innerHTML = '<div style="color:var(--text-tertiary);font-size:11px;">No active sessions.</div>'; return; }
+        el.innerHTML = data.sessions.map(s => `
+          <div class="list-row" onclick="if(markersMap['cs_${s.station_id}']){map.flyTo(markersMap['cs_${s.station_id}'].getLatLng(),15);markersMap['cs_${s.station_id}'].openPopup();}">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:3px;">
+              <div style="min-width:0;"><div style="font-size:11.5px;font-weight:600;color:var(--text-primary);">${s.station_name}</div><div style="font-size:10px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;">KM ${s.chainage_km} • ${s.cpo} • ${s.port_label}</div></div>
+              <span class="st-tag st-chg">${s.active_dwell_display}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-tertiary);font-family:'JetBrains Mono',monospace;"><span>${s.type}</span><span style="color:var(--text-primary);">${s.power_kw} kW ${s.mode}</span><span style="color:var(--accent-emerald);">${s.tariff_display}</span></div>
+          </div>`).join('');
+      } catch (e) {}
+    }
+
+    function renderChargersList(filter = '', typeFilter = 'ALL') {
+      const q = filter.toLowerCase();
+      const showEst = showEstRevenue();
+      const filtered = getFilteredStations().filter(cs =>
+        ((cs.name||'').toLowerCase().includes(q) || (cs.cpo||'').toLowerCase().includes(q) || (cs.state||'').toLowerCase().includes(q)) &&
+        (typeFilter === 'ALL' || cs.type === typeFilter)
+      );
+      document.getElementById('chargers-list').innerHTML = filtered.slice(0, 120).map(cs => {
+        const sid = cs.station_id || cs.id;
+        const leftStat = `24h Actual: ${cs.obs_sessions_24h||0} sess • ${(cs.obs_kwh_24h||0)} kWh (${cs.nearest_daily_cars ? cs.nearest_daily_cars.toLocaleString()+' veh/d' : 'NH16'})`;
+        return `<div class="list-row" onclick="if(markersMap['cs_${sid}']){map.flyTo(markersMap['cs_${sid}'].getLatLng(),15);markersMap['cs_${sid}'].openPopup();}">
+          <div style="display:flex;justify-content:space-between;"><strong style="font-size:11.5px;">${cs.name}</strong><span style="font-size:10px;color:var(--accent-cyan);font-family:'JetBrains Mono',monospace;">${cs.power_kw} kW</span></div>
+          <div style="font-size:10px;color:var(--text-tertiary);font-family:'JetBrains Mono',monospace;margin:2px 0;">KM ${cs.chainage_km} • ${cs.cpo} • ${cs.speed_tier}</div>
+          <div style="display:flex;justify-content:space-between;font-size:10.5px;font-family:'JetBrains Mono',monospace;"><span style="color:var(--accent-emerald);">${leftStat}</span><span style="color:${cs.charging_sockets>0?'var(--accent-amber)':cs.available_sockets>0?'var(--accent-emerald)':'var(--accent-coral)'};">${cs.available_sockets} av • ${cs.charging_sockets} chg • ${cs.faulted_sockets} flt</span></div>
+        </div>`;
+      }).join('');
+    }
+    function filterChargers(v) { renderChargersList(v, document.getElementById('station-type-filter').value); }
+    function filterStationsByType(v) { renderChargersList(document.getElementById('charger-search').value, v); }
+
+    function renderTollsTable(filter = '') {
+      const q = filter.toLowerCase();
+      document.getElementById('tolls-table-body').innerHTML = corridorData.toll_plazas.filter(t => t.name.toLowerCase().includes(q) || t.state.toLowerCase().includes(q)).map(t => `
+        <tr onclick="map.flyTo([${t.lat},${t.lng}],13);if(markersMap['toll_${t.id}'])markersMap['toll_${t.id}'].openPopup();" style="cursor:pointer;">
+          <td style="padding:5px 0;"><div style="font-weight:500;color:var(--text-primary);">${t.name}</div><div style="font-size:9px;color:var(--text-tertiary);">${t.state}</div></td>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:10.5px;">${t.chainage_km}</td>
+          <td style="text-align:right;font-family:'JetBrains Mono',monospace;color:var(--accent-cyan);">${t.daily_cars.toLocaleString()}</td>
+          <td style="text-align:right;font-family:'JetBrains Mono',monospace;">₹${t.fee_inr}</td>
+        </tr>`).join('');
+    }
+    function filterTolls(v) { renderTollsTable(v); }
+
+    function renderSourcesList() {
+      document.getElementById('sources-list').innerHTML = (corridorData.data_sources || []).map(s => `
+        <div class="list-row"><div style="font-weight:600;color:var(--text-primary);font-size:11px;">${s.name}</div><div style="font-size:10px;color:var(--text-tertiary);font-family:'JetBrains Mono',monospace;margin:2px 0;">${s.cadence || s.url || ''}</div><div style="font-size:10.5px;color:var(--text-secondary);">${s.scope || s.description || ''}</div></div>`).join('');
+    }
+
+    function toggleDcOnly() { showDcFastOnly = !showDcFastOnly; document.getElementById('chip-dc-only').classList.toggle('active', showDcFastOnly); applyFilters(); }
+    function toggleLayer(k) {
+      layerVisibility[k] = !layerVisibility[k];
+      const chip = document.getElementById('chip-' + k);
+      if (k === 'recs') chip.classList.toggle('active-amber', layerVisibility[k]);
+      else chip.classList.toggle('active', layerVisibility[k]);
+      const l = layers[k === 'gaps' ? 'gapZones' : k];
+      if (l) { if (layerVisibility[k]) map.addLayer(l); else map.removeLayer(l); }
+    }
+    function jumpToLocation(v) { if (v !== '') jumpToKm(parseFloat(v)); }
+    function jumpToKm(km) {
+      if (!corridorData || !corridorData.route_waypoints) return;
+      const wp = corridorData.route_waypoints.reduce((b, c) => Math.abs(c.km - km) < Math.abs(b.km - km) ? c : b, corridorData.route_waypoints[0]);
+      map.flyTo([wp.lat, wp.lng], 12, { duration: 1.2 });
+    }
+    function toggleLeftPanel() {
+      const p = document.getElementById('left-studio-panel'); p.classList.toggle('collapsed');
+      const col = p.classList.contains('collapsed');
+      document.getElementById('reopen-left-btn').style.display = col ? 'inline-flex' : 'none';
+      document.getElementById('map-hud-top').classList.toggle('shifted-left', col);
+    }
+    function toggleSideDrawer() {
+      const d = document.getElementById('side-drawer'); d.classList.toggle('collapsed');
+      document.getElementById('map-hud-top').classList.toggle('shifted-right', d.classList.contains('collapsed'));
+    }
+    function openDrawerTab(t) { document.getElementById('side-drawer').classList.remove('collapsed'); switchTab(t); }
+    function switchTab(id) {
+      ['live','recs','stretch','chargers','tolls','legal'].forEach(t => {
+        document.getElementById('tab-' + t).className = 'tab-btn' + (t === id ? ' active' : '');
+        document.getElementById('content-' + t).style.display = (t === id) ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
