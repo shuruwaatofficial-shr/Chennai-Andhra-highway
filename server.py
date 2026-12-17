@@ -4,6 +4,7 @@ Chennai -> Siruvapuri Temple -> Andhra Pradesh Localhost EV Server (port 8092)
 100% Real-Time Telemetry + Actual Observed Usage + Daily NHAI Traffic (No estimated revenue).
 """
 
+import gzip
 import json
 import logging
 import os
@@ -37,6 +38,28 @@ latest_temple_radar = {}
 stations_master = []
 host_venues_master = []
 last_toll_sync_epoch = 0.0
+
+STATIC_STATION_KEYS = frozenset({
+    "station_id", "cpo_id", "api_source", "name", "cpo", "address",
+    "lat", "lng", "dist_to_nh16_km", "dist_to_nh19_km", "chainage_km", "state",
+    "type", "speed_tier", "connector_count", "telemetry_mode", "source",
+})
+
+def _build_station_deltas(stations):
+    deltas = {}
+    for st in stations:
+        sid = st.get("station_id")
+        if sid:
+            deltas[sid] = {k: v for k, v in st.items() if k not in STATIC_STATION_KEYS}
+    return deltas
+
+def _build_sync_meta(telem):
+    return {
+        "charger_poll_cadence": f"Live every {POLL_INTERVAL_SECONDS}s",
+        "last_charger_poll": telem.get("display_time", "Initializing..."),
+        "cycle_seconds": telem.get("cycle_seconds", 0),
+        "toll_sync": telem.get("toll_sync", {"cadence": "Every 24 hours"}),
+    }
 
 
 def enrich_payload(telem):
@@ -142,6 +165,15 @@ class CorridorHTTPHandler(SimpleHTTPRequestHandler):
     def log_message(self, format, *args):
         pass
 
+    def do_HEAD(self):
+        if self.path.split("?")[0] == "/healthz":
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            return
+        return super().do_HEAD()
+
     def do_GET(self):
         path_only = self.path.split("?")[0]
 
@@ -165,13 +197,28 @@ class CorridorHTTPHandler(SimpleHTTPRequestHandler):
             payload["recommended_sites"] = recs
             payload["actual_usage_24h"] = {k: v for k, v in obs.items() if k != "by_station"}
             payload["temple_radar"] = tradar
-            payload["sync_metadata"] = {
-                "charger_poll_cadence": f"Live every {POLL_INTERVAL_SECONDS}s",
-                "last_charger_poll": telem.get("display_time", "Initializing..."),
-                "cycle_seconds": telem.get("cycle_seconds", 0),
-                "toll_sync": telem.get("toll_sync", {"cadence": "Every 24 hours"}),
-            }
+            payload["sync_metadata"] = _build_sync_meta(telem)
             self._serve_json(payload)
+            return
+
+        if path_only in ("/api/corridor_delta", "/api/corridor_delta/"):
+            with state_lock:
+                telem = dict(latest_telemetry) if latest_telemetry else {}
+                bins = list(latest_scored_bins)
+                recs = list(latest_recommended_sites)
+                obs = dict(latest_observed_stats)
+                tradar = dict(latest_temple_radar)
+            self._serve_json({
+                "station_updates": _build_station_deltas(telem.get("stations", stations_master)),
+                "telemetry_metrics": telem.get("metrics", {}),
+                "active_sessions": telem.get("active_sessions", []),
+                "recent_completed_sessions": telem.get("recent_completed_sessions", []),
+                "scored_corridor_bins": bins,
+                "recommended_sites": recs,
+                "actual_usage_24h": {k: v for k, v in obs.items() if k != "by_station"},
+                "temple_radar": tradar,
+                "sync_metadata": _build_sync_meta(telem),
+            })
             return
 
         if path_only == "/api/live_sessions":
@@ -226,16 +273,32 @@ class CorridorHTTPHandler(SimpleHTTPRequestHandler):
             self._serve_json({"toll_sync": toll_res, "charger_poll_cadence_seconds": POLL_INTERVAL_SECONDS})
             return
 
+        if path_only in ("/", "/index.html"):
+            idx_path = os.path.join(BASE_DIR, "index.html")
+            if os.path.exists(idx_path):
+                with open(idx_path, "rb") as f:
+                    self._serve_bytes(f.read(), "text/html; charset=utf-8")
+                return
+
         super().do_GET()
 
-    def _serve_json(self, data):
-        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
+    def _serve_bytes(self, body, content_type, status=200):
+        accept = self.headers.get("Accept-Encoding", "").lower()
+        use_gz = "gzip" in accept and len(body) >= 512
+        out = gzip.compress(body, compresslevel=6) if use_gz else body
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        if use_gz:
+            self.send_header("Content-Encoding", "gzip")
+            self.send_header("Vary", "Accept-Encoding")
         self.send_header("Cache-Control", "no-store")
-        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Content-Length", str(len(out)))
         self.end_headers()
-        self.wfile.write(body)
+        self.wfile.write(out)
+
+    def _serve_json(self, data, status=200):
+        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self._serve_bytes(body, "application/json; charset=utf-8", status=status)
 
 
 def main():
